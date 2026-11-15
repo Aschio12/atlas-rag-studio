@@ -248,8 +248,11 @@ export function useTeamTemplate(workspaceId: string, enabled: boolean) {
     queryKey: keys.teamTemplate(workspaceId),
     enabled,
     staleTime: Infinity,
-    queryFn: () =>
-      call(api.client.GET("/v1/workspaces/{workspace_id}/teams/template", { params: { path: { workspace_id: workspaceId } } })),
+    // the engine's schema leaves this response untyped; it is {"yaml": "<an example team>"}
+    queryFn: async () =>
+      (await call(
+        api.client.GET("/v1/workspaces/{workspace_id}/teams/template", { params: { path: { workspace_id: workspaceId } } }),
+      )) as { yaml: string },
   });
 }
 
@@ -276,5 +279,18 @@ export function useEvalRuns(workspaceId: string, limit = 10) {
     queryKey: [...keys.evalRuns(workspaceId), limit],
     queryFn: () =>
       call(api.client.GET("/v1/workspaces/{workspace_id}/eval/runs", { params: { path: { workspace_id: workspaceId }, query: { limit } } })),
+  });
+}
+
+export function useSyncSource(workspaceId: string, collectionId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (sourceId: string) =>
+      call(
+        api.client.POST("/v1/workspaces/{workspace_id}/collections/{collection_id}/sources/{source_id}/sync", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId, source_id: sourceId } },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.sources(workspaceId, collectionId) }),
   });
 }
