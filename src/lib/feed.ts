@@ -46,12 +46,19 @@ export type FeedItem = {
   tone: Tone;
   progress: number | null;
   at: string;
+  /** The id of the thing itself (the job, the run), for acting on it. */
+  sourceId: string;
+  /** A failed ingestion job can be retried; a run still going can be cancelled. */
+  action: "retry" | "cancel" | null;
 };
 
 const RUN_KIND: Record<string, string> = { agent: "Agent", research: "Research", team: "Team" };
 
 function fromJob(job: JobLike): FeedItem {
-  const base = { id: `job-${job.id}`, kind: "ingest" as const, at: job.finished_at ?? job.created_at };
+  const base = {
+    id: `job-${job.id}`, kind: "ingest" as const, at: job.finished_at ?? job.created_at, sourceId: job.id,
+    action: (job.state === "failed" ? "retry" : null) as FeedItem["action"],
+  };
   switch (job.state) {
     case "done":
       return { ...base, title: `${job.document_title} is ready`, detail: "Searchable now.", label: "Ready", tone: "success", progress: null };
@@ -80,7 +87,10 @@ function fromJob(job: JobLike): FeedItem {
 
 function fromRun(run: RunLike): FeedItem {
   const kind = RUN_KIND[run.kind] ?? "Run";
-  const base = { id: `run-${run.id}`, kind: "run" as const, at: run.finished_at ?? run.created_at };
+  const base = {
+    id: `run-${run.id}`, kind: "run" as const, at: run.finished_at ?? run.created_at, sourceId: run.id,
+    action: (run.status === "running" ? "cancel" : null) as FeedItem["action"],
+  };
   const title = `${kind}: ${truncate(run.question, 70)}`;
   switch (run.status) {
     case "done":
@@ -95,7 +105,7 @@ function fromRun(run: RunLike): FeedItem {
 }
 
 function fromEval(run: EvalLike): FeedItem {
-  const base = { id: `eval-${run.id}`, kind: "eval" as const, at: run.finished_at ?? run.created_at };
+  const base = { id: `eval-${run.id}`, kind: "eval" as const, at: run.finished_at ?? run.created_at, sourceId: run.id, action: null };
   const title = `Evaluation of ${run.suite} (${run.config_name})`;
   switch (run.status) {
     case "completed":

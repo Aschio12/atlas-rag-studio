@@ -294,3 +294,12 @@ export function useSyncSource(workspaceId: string, collectionId: string) {
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.sources(workspaceId, collectionId) }),
   });
 }
+
+export function useCancelRun(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (runId: string) =>
+      call(api.client.POST("/v1/workspaces/{workspace_id}/runs/{run_id}/cancel", { params: { path: { workspace_id: workspaceId, run_id: runId } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.runs(workspaceId) }),
+  });
+}
