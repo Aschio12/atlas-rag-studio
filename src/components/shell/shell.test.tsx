@@ -98,6 +98,15 @@ describe("Sidebar", () => {
     expect(screen.queryByText("Documentation")).toBeNull();
   });
 
+  it("lets the workspace picker adapt to the rail", () => {
+    const picker = (collapsed: boolean) => <button>{collapsed ? "rail picker" : "wide picker"}</button>;
+    const { unmount } = wrap(<Sidebar {...sidebarProps({ workspaceSwitcher: picker })} />);
+    expect(screen.getByRole("button", { name: "wide picker" })).toBeInTheDocument();
+    unmount();
+    wrap(<Sidebar {...sidebarProps({ collapsed: true, workspaceSwitcher: picker })} />);
+    expect(screen.getByRole("button", { name: "rail picker" })).toBeInTheDocument();
+  });
+
   it("calls the toggle and describes the state it will leave", async () => {
     const onToggle = vi.fn();
     const user = userEvent.setup();
