@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* Dark mode is a `data-theme="dark"` attribute on <html>, set before first paint by the inline
+   script in layout.tsx (the saved choice, else the system preference). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Design tokens (Phase 7.1). Every colour the UI uses is one of these variables, so a theme is a
+  second set of values and nothing else. The pairs that carry text are checked against WCAG AA in
+  src/lib/contrast.test.ts.
+
+  Mood, from the three reference mockups: a dark indigo shell around a light, airy canvas; violet
+  for what is active, lime for the one primary action on a dark surface; soft lavender gradients
+  and frosted glass for hero areas.
+*/
+:root {
+  color-scheme: light;
+
+  /* canvas and surfaces */
+  --bg: #f4f3f9;
+  --surface: #ffffff;
+  --surface-2: #f9f8fd;
+  --surface-3: #efedf8;
+  --border: #e3e0f0;
+  --border-strong: #cfcae6;
+
+  /* text */
+  --text: #1b1830;
+  --text-muted: #5f5b7a;
+  --text-faint: #8b88a3;
+
+  /* brand */
+  --primary: #5f50c7;
+  --primary-hover: #5042b8;
+  --primary-ink: #ffffff;
+  --primary-soft: #ece9fb;
+  --primary-soft-ink: #4a3cb0;
+  --accent: #d4f06a;
+  --accent-hover: #c6e552;
+  --accent-ink: #1f2a05;
+  --ring: #7c6fd6;
+
+  /* status */
+  --success: #1f7a52;
+  --success-soft: #def4ea;
+  --warning: #8a5a00;
+  --warning-soft: #fbefd0;
+  --danger: #b4233e;
+  --danger-soft: #fbe1e6;
+  --info: #1f5f9e;
+  --info-soft: #dfecf9;
+
+  /* the shell stays dark in both themes */
+  --shell: #1e1b2e;
+  --shell-raised: #2a2640;
+  --shell-border: #37325a;
+  --shell-text: #ece9f8;
+  --shell-muted: #a29dbf;
+  --shell-active: #35305a;
+
+  /* frosted glass and hero gradients */
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --hero-from: #cdbdf6;
+  --hero-via: #e9d8f4;
+  --hero-to: #fbdde3;
+  --hero-ink: #1b1830;
+  --orb-1: #ffffff;
+  --orb-2: #a99af0;
+  --orb-3: #5f50c7;
+
+  --shadow-sm: 0 1px 2px rgb(30 27 46 / 0.06), 0 1px 3px rgb(30 27 46 / 0.04);
+  --shadow-md: 0 6px 20px -6px rgb(30 27 46 / 0.14), 0 2px 6px rgb(30 27 46 / 0.05);
+  --shadow-lg: 0 24px 48px -16px rgb(30 27 46 / 0.28);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #13111d;
+  --surface: #1c1a2b;
+  --surface-2: #232036;
+  --surface-3: #2b2842;
+  --border: #302c4a;
+  --border-strong: #433e66;
+
+  --text: #ecebf7;
+  --text-muted: #aaa6c4;
+  --text-faint: #7d7a99;
+
+  --primary: #9d90f4;
+  --primary-hover: #b0a5f8;
+  --primary-ink: #15112e;
+  --primary-soft: #2c2755;
+  --primary-soft-ink: #c9c1fa;
+  --accent: #d4f06a;
+  --accent-hover: #e0f78a;
+  --accent-ink: #1f2a05;
+  --ring: #9d90f4;
+
+  --success: #6fd6a4;
+  --success-soft: #153a2b;
+  --warning: #f0c36a;
+  --warning-soft: #3d2f0d;
+  --danger: #f58aa0;
+  --danger-soft: #451a26;
+  --info: #7fb8ee;
+  --info-soft: #14304b;
+
+  --shell: #100e1b;
+  --shell-raised: #1c1930;
+  --shell-border: #2b2745;
+  --shell-active: #2a2650;
+
+  --glass: rgb(255 255 255 / 0.06);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --hero-from: #3b2f78;
+  --hero-via: #2a2256;
+  --hero-to: #4a2a52;
+  --hero-ink: #f4f2ff;
+  --orb-1: #e9e4ff;
+  --orb-2: #8d7df0;
+  --orb-3: #3a2f8a;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 28px 56px -16px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-ink: var(--primary-soft-ink);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-shell: var(--shell);
+  --color-shell-raised: var(--shell-raised);
+  --color-shell-border: var(--shell-border);
+  --color-shell-text: var(--shell-text);
+  --color-shell-muted: var(--shell-muted);
+  --color-shell-active: var(--shell-active);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-pop: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-pop: pop 0.16s ease-out;
+  --animate-slide-up: slide-up 0.2s ease-out;
+  --animate-fade: fade 0.15s ease-out;
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  /* Respect the system setting: no motion, no shimmer. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Reusable looks that are more than a utility class. */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+@utility hero-gradient {
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 50%, var(--hero-to) 100%);
+  color: var(--hero-ink);
+}
+
+@utility orb {
+  background:
+    radial-gradient(circle at 32% 28%, var(--orb-1) 0%, transparent 34%),
+    radial-gradient(circle at 60% 70%, var(--orb-3) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, var(--orb-2) 0%, var(--orb-3) 100%);
+  border-radius: 9999px;
+  box-shadow: inset 0 -10px 24px rgb(0 0 0 / 0.25), 0 14px 34px -10px var(--orb-3);
+}
