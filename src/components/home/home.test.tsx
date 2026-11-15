@@ -176,7 +176,7 @@ describe("ActivityFeed", () => {
     renderWithQuery(
       <ActivityFeed
         {...base}
-        items={[{ id: "1", kind: "ingest", title: "Processing a.pdf", detail: "Step: embedding", label: "Processing", tone: "info", progress: 60, at: "2026-11-15T11:58:00Z" }]}
+        items={[{ id: "1", kind: "ingest", title: "Processing a.pdf", detail: "Step: embedding", label: "Processing", tone: "info", progress: 60, at: "2026-11-15T11:58:00Z", sourceId: "j", action: null }]}
       />,
     );
     expect(screen.getByRole("progressbar", { name: "Progress" })).toHaveAttribute("aria-valuenow", "60");

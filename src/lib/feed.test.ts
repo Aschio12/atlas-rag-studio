@@ -49,6 +49,14 @@ describe("buildFeed", () => {
     expect(buildFeed({})).toEqual([]);
   });
 
+  it("says what can be done with an item: retry a failed job, cancel a running run", () => {
+    expect(buildFeed({ jobs: [job({ state: "failed" })] })[0]).toMatchObject({ action: "retry", sourceId: "j1" });
+    expect(buildFeed({ jobs: [job()] })[0]!.action).toBeNull();
+    expect(buildFeed({ runs: [run({ status: "running" })] })[0]).toMatchObject({ action: "cancel", sourceId: "r1" });
+    expect(buildFeed({ runs: [run({ status: "failed" })] })[0]!.action).toBeNull();
+    expect(buildFeed({ evals: [evaluation({ status: "running" })] })[0]!.action).toBeNull();
+  });
+
   it("gives every item a distinct id even when ids collide across kinds", () => {
     const ids = buildFeed({ jobs: [job({ id: "x" })], runs: [run({ id: "x" })], evals: [evaluation({ id: "x" })] }).map((i) => i.id);
     expect(new Set(ids).size).toBe(3);
