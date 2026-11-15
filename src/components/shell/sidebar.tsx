@@ -23,7 +23,8 @@ type SidebarProps = {
   projects: SidebarProject[];
   /** Show the red dot on Tasks: something is being processed or has failed. */
   tasksAttention: boolean;
-  workspaceSwitcher: React.ReactNode;
+  /** The workspace picker; a function so it can adapt to the collapsed rail. */
+  workspaceSwitcher: React.ReactNode | ((collapsed: boolean) => React.ReactNode);
   user: { name: string; email: string };
   plan: string;
   onLogout: () => void;
@@ -114,7 +115,11 @@ export function Sidebar(props: SidebarProps) {
         ) : null}
       </div>
 
-      <div className={cn(collapsed && "w-full")}>{props.workspaceSwitcher}</div>
+      <div className={cn(collapsed && "w-full")}>
+        {typeof props.workspaceSwitcher === "function"
+          ? props.workspaceSwitcher(collapsed)
+          : props.workspaceSwitcher}
+      </div>
 
       <nav aria-label="Main" className={cn("flex flex-col gap-1", collapsed && "items-center")}>
         {items.map((item) => (
