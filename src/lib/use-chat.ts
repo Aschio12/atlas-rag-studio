@@ -59,6 +59,7 @@ export function useChat(workspaceId: string, conversationId: string | null, onCo
         };
         const url = streamUrl(`/v1/workspaces/${workspaceId}/conversations/${id}/messages`);
         for await (const event of streamEvents(url, { method: "POST", headers: authHeaders(), body, signal: controller.signal })) {
+          if (controller.signal.aborted) break; // stopped or reset: late events are not wanted
           const data = json<Record<string, unknown>>(event);
           update(applyEvent(turnRef.current ?? newTurn(question), event.event, data));
           if (event.event === "done") {
@@ -67,15 +68,18 @@ export function useChat(workspaceId: string, conversationId: string | null, onCo
             if (done.conversation_id) update(null); // the saved copy is in the list now
           }
         }
-        if (controller.signal.aborted) update(turnRef.current && stopTurn(turnRef.current));
-        else if (turnRef.current && (turnRef.current.status === "waiting" || turnRef.current.status === "streaming")) {
+        // when stopped or reset, stop() and reset() have already settled the turn; a newer turn may
+        // be on screen by now, so leave it alone
+        if (controller.signal.aborted) return;
+        if (turnRef.current && (turnRef.current.status === "waiting" || turnRef.current.status === "streaming")) {
           update(failTurn(turnRef.current, "The connection closed before the answer was finished."));
         }
       } catch (error) {
+        if (controller.signal.aborted) return;
         const { message } = describe(error);
         if (turnRef.current) update(failTurn(turnRef.current, message, error instanceof ApiError && error.status ? String(error.status) : undefined));
       } finally {
-        abort.current = null;
+        if (abort.current === controller) abort.current = null;
       }
     },
     [conversationId, onConversation, qc, update, workspaceId],
@@ -83,6 +87,7 @@ export function useChat(workspaceId: string, conversationId: string | null, onCo
 
   const stop = useCallback(() => {
     abort.current?.abort();
+    abort.current = null; // a new question may be asked at once, whether or not the old stream has wound down
     if (turnRef.current) update(stopTurn(turnRef.current));
   }, [update]);
 
