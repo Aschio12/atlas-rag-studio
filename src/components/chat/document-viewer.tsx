@@ -73,9 +73,12 @@ export function DocumentText({
   text: string;
   pages: { page: number; char_start: number }[];
   headings: { char_start: number }[];
-  target: Pick<ViewerTarget, "charStart" | "charEnd" | "passages" | "snippet">;
+  /** The place to open at. Without one the text starts at the top and nothing is marked. */
+  target?: Pick<ViewerTarget, "charStart" | "charEnd" | "passages">;
 }) {
-  const initial = useMemo(() => windowAround(text, target.charStart, target.charEnd), [text, target.charStart, target.charEnd]);
+  const start = target?.charStart ?? 0;
+  const end = target?.charEnd ?? 0;
+  const initial = useMemo(() => windowAround(text, start, end), [text, start, end]);
   const [bounds, setBounds] = useState(initial);
   const first = useRef<HTMLElement | null>(null);
 
@@ -83,7 +86,7 @@ export function DocumentText({
     () =>
       buildSegments(text.slice(bounds.from, bounds.to), {
         offset: bounds.from,
-        ranges: rangesOf({ char_start: target.charStart, char_end: target.charEnd, passages: target.passages.map((p) => ({ char_start: p.char_start, char_end: p.char_end })) }),
+        ranges: target ? rangesOf({ char_start: target.charStart, char_end: target.charEnd, passages: target.passages.map((p) => ({ char_start: p.char_start, char_end: p.char_end })) }) : [],
         pages,
         headings,
       }),
@@ -101,7 +104,7 @@ export function DocumentText({
 
   return (
     <div className="flex flex-col gap-3">
-      {!hasPassage && marked === -1 ? (
+      {target && !hasPassage && marked === -1 ? (
         <p role="status" className="rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">
           The cited place is not in the text on file (the document may have been re-processed since). The start is shown.
         </p>
