@@ -1,7 +1,7 @@
-import { Bot, CalendarDays, FolderKanban, Home, ListChecks, type LucideIcon } from "lucide-react";
+import { Bot, CalendarDays, FolderKanban, Home, ListChecks, MessageSquareText, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
-  key: "home" | "projects" | "agents" | "tasks" | "calendar";
+  key: "home" | "chat" | "projects" | "agents" | "tasks" | "calendar";
   label: string;
   href: string;
   icon: LucideIcon;
@@ -9,13 +9,14 @@ export type NavItem = {
   isActive: (pathname: string, tab: string | null) => boolean;
 };
 
-/** The sidebar's pages for one workspace (Phase 7.2: Home, Projects, Agents, Tasks, Calendar). */
+/** The sidebar's pages for one workspace (Home, Chat, Projects, Agents, Tasks, Calendar). */
 export function navItems(workspaceId: string): NavItem[] {
   const base = `/w/${workspaceId}`;
   const hub = `${base}/projects`;
   const onHub = (p: string) => p === hub || p.startsWith(`${hub}/`);
   return [
     { key: "home", label: "Home", href: base, icon: Home, isActive: (p) => p === base },
+    { key: "chat", label: "Chat", href: `${base}/chat`, icon: MessageSquareText, isActive: (p) => p === `${base}/chat` },
     {
       key: "projects",
       label: "Projects",
@@ -60,6 +61,8 @@ export function breadcrumbsFor(
       trail.push(child ? { label: "Workspace", href: `/w/${id}/projects` } : { label: "Workspace" });
       if (child) trail.push({ label: names.project ?? "Project" });
       return trail;
+    case "chat":
+      return [...trail, { label: "Chat" }];
     case "tasks":
       return [...trail, { label: "Tasks" }];
     case "calendar":
