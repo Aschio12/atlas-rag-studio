@@ -2,13 +2,20 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap } from "./index";
-import type { CollectionCreate, DocumentItem, Job, NewCollection } from "./types";
+import type { CollectionCreate, DocumentItem, Job, NewCollection, SearchRequest } from "./types";
 
 const call = <T>(promise: Promise<{ data?: T; error?: unknown; response: Response }>) =>
   unwrap<T>(promise, api.baseUrl);
 
 /** Query keys in one place, so a mutation can say exactly which lists it makes stale. */
 export const keys = {
+  conversations: (ws: string) => ["workspaces", ws, "conversations"] as const,
+  conversation: (ws: string, id: string, trace: boolean) => ["workspaces", ws, "conversations", id, trace ? "trace" : "plain"] as const,
+  parsed: (ws: string, cid: string, doc: string) => ["workspaces", ws, "documents", doc, "parsed", cid] as const,
+  chunks: (ws: string, doc: string) => ["workspaces", ws, "documents", doc, "chunks"] as const,
+  run: (ws: string, id: string) => ["workspaces", ws, "run", id] as const,
+  evalSets: (ws: string) => ["workspaces", ws, "eval-sets"] as const,
+  graph: (ws: string, cid: string) => ["workspaces", ws, "graph", cid] as const,
   workspaces: ["workspaces"] as const,
   collections: (ws: string) => ["workspaces", ws, "collections"] as const,
   collection: (ws: string, id: string) => ["workspaces", ws, "collections", id] as const,
@@ -302,4 +309,213 @@ export function useCancelRun(workspaceId: string) {
       call(api.client.POST("/v1/workspaces/{workspace_id}/runs/{run_id}/cancel", { params: { path: { workspace_id: workspaceId, run_id: runId } } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.runs(workspaceId) }),
   });
+}
+
+
+// ---- documents: the parsed text and the chunks (citations, preview, chunk browser) -----------
+
+export function useDocument(workspaceId: string, collectionId: string, documentId: string) {
+  return useQuery({
+    queryKey: [...keys.documents(workspaceId, collectionId), documentId],
+    queryFn: () =>
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId, document_id: documentId } },
+        }),
+      ),
+  });
+}
+
+/** The parsed text with its page map and headings: what citations' character offsets index into. */
+export function useParsed(workspaceId: string, collectionId: string, documentId: string, enabled = true) {
+  return useQuery({
+    queryKey: keys.parsed(workspaceId, collectionId, documentId),
+    enabled,
+    staleTime: 5 * 60_000,
+    queryFn: () =>
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/parsed", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId, document_id: documentId } },
+        }),
+      ),
+  });
+}
+
+export function useChunks(
+  workspaceId: string,
+  collectionId: string,
+  documentId: string,
+  opts: { kind?: "chunk" | "parent" | "child"; limit?: number; offset?: number } = {},
+) {
+  const { kind, limit = 20, offset = 0 } = opts;
+  return useQuery({
+    queryKey: [...keys.chunks(workspaceId, documentId), kind ?? "all", limit, offset],
+    placeholderData: (previous) => previous,
+    queryFn: () =>
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/chunks", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId, document_id: documentId }, query: { kind, limit, offset } },
+        }),
+      ),
+  });
+}
+
+// ---- conversations ----------------------------------------------------------------------------
+
+export function useConversations(workspaceId: string) {
+  return useQuery({
+    queryKey: keys.conversations(workspaceId),
+    queryFn: () => call(api.client.GET("/v1/workspaces/{workspace_id}/conversations", { params: { path: { workspace_id: workspaceId }, query: { limit: 100 } } })),
+  });
+}
+
+/** One conversation. `trace` also fetches each answer's retrieval trace (large: only for the inspector). */
+export function useConversation(workspaceId: string, conversationId: string | null, opts: { trace?: boolean } = {}) {
+  const trace = !!opts.trace;
+  return useQuery({
+    queryKey: keys.conversation(workspaceId, conversationId ?? "none", trace),
+    enabled: !!conversationId,
+    queryFn: () =>
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/conversations/{conversation_id}", {
+          params: { path: { workspace_id: workspaceId, conversation_id: conversationId! }, query: { include_trace: trace } },
+        }),
+      ),
+  });
+}
+
+export function useCreateConversation(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => call(api.client.POST("/v1/workspaces/{workspace_id}/conversations", { params: { path: { workspace_id: workspaceId } }, body: {} })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.conversations(workspaceId) }),
+  });
+}
+
+export function useRenameConversation(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, title }: { id: string; title: string }) =>
+      call(api.client.PATCH("/v1/workspaces/{workspace_id}/conversations/{conversation_id}", { params: { path: { workspace_id: workspaceId, conversation_id: id } }, body: { title } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.conversations(workspaceId) }),
+  });
+}
+
+export function useDeleteConversation(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      call(api.client.DELETE("/v1/workspaces/{workspace_id}/conversations/{conversation_id}", { params: { path: { workspace_id: workspaceId, conversation_id: id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.conversations(workspaceId) }),
+  });
+}
+
+export function useMessageFeedback(workspaceId: string, conversationId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ messageId, value }: { messageId: string; value: -1 | 0 | 1 }) =>
+      call(
+        api.client.POST("/v1/workspaces/{workspace_id}/conversations/{conversation_id}/messages/{message_id}/feedback", {
+          params: { path: { workspace_id: workspaceId, conversation_id: conversationId, message_id: messageId } },
+          body: { value },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["workspaces", workspaceId, "conversations", conversationId] }),
+  });
+}
+
+// ---- reporting a bad answer into the evaluation queue ------------------------------------------
+
+export function useEvalSets(workspaceId: string, enabled = true) {
+  return useQuery({
+    queryKey: keys.evalSets(workspaceId),
+    enabled,
+    queryFn: () => call(api.client.GET("/v1/workspaces/{workspace_id}/eval/sets", { params: { path: { workspace_id: workspaceId } } })),
+  });
+}
+
+export function useCreateEvalSet(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { name: string; description?: string }) =>
+      call(api.client.POST("/v1/workspaces/{workspace_id}/eval/sets", { params: { path: { workspace_id: workspaceId } }, body: { name: input.name, description: input.description ?? "" } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.evalSets(workspaceId) }),
+  });
+}
+
+export type PromoteInput = {
+  setId: string;
+  messageId: string;
+  answerable: boolean;
+  evidence: { document: string; contains: string }[];
+  reference: string;
+};
+
+export function usePromoteAnswer(workspaceId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: PromoteInput) =>
+      call(
+        api.client.POST("/v1/workspaces/{workspace_id}/eval/sets/{set_id}/promote", {
+          params: { path: { workspace_id: workspaceId, set_id: input.setId } },
+          body: { message_id: input.messageId, answerable: input.answerable, evidence: input.evidence, reference: input.reference, tag: "reported" },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.evalSets(workspaceId) }),
+  });
+}
+
+// ---- runs (the agent's steps), search (the inspector's re-run) and the knowledge graph ---------
+
+export function useRun(workspaceId: string, runId: string | null) {
+  return useQuery({
+    queryKey: keys.run(workspaceId, runId ?? "none"),
+    enabled: !!runId,
+    queryFn: () => call(api.client.GET("/v1/workspaces/{workspace_id}/runs/{run_id}", { params: { path: { workspace_id: workspaceId, run_id: runId! } } })),
+  });
+}
+
+/** Search again with other options, without saving it, to compare with an answer's retrieval. */
+export function useRerunSearch(workspaceId: string) {
+  return useMutation({
+    mutationFn: (body: SearchRequest) =>
+      call(api.client.POST("/v1/workspaces/{workspace_id}/search", { params: { path: { workspace_id: workspaceId } }, body: { ...body, record: false } })),
+  });
+}
+
+export function useGraphSummary(workspaceId: string, collectionId: string) {
+  return useQuery({
+    queryKey: [...keys.graph(workspaceId, collectionId), "summary"],
+    queryFn: () =>
+      call(api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph", { params: { path: { workspace_id: workspaceId, collection_id: collectionId } } })),
+  });
+}
+
+export function useGraphEntities(workspaceId: string, collectionId: string, q: string) {
+  return useQuery({
+    queryKey: [...keys.graph(workspaceId, collectionId), "entities", q],
+    queryFn: () =>
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId }, query: { q: q || undefined, limit: 30 } },
+        }),
+      ),
+  });
+}
+
+export function useGraphCommunities(workspaceId: string, collectionId: string) {
+  return useQuery({
+    queryKey: [...keys.graph(workspaceId, collectionId), "communities"],
+    queryFn: () =>
+      call(api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/communities", { params: { path: { workspace_id: workspaceId, collection_id: collectionId } } })),
+  });
+}
+
+/** One entity with its relations and the passages that mention it (what expands a node). */
+export async function fetchEntity(workspaceId: string, collectionId: string, entityId: string) {
+  return call(
+    api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities/{entity_id}", {
+      params: { path: { workspace_id: workspaceId, collection_id: collectionId, entity_id: entityId } },
+    }),
+  );
 }
