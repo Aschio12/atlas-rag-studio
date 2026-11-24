@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button";
 import { LoadingRegion, Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { toast } from "@/components/ui/toaster";
+import { GraphView } from "@/components/graph/graph-view";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DeleteProjectDialog } from "@/components/workspace/delete-project-dialog";
+import { DocumentInspector, type InspectedDocument } from "@/components/workspace/document-inspector";
 import { DocumentTable } from "@/components/workspace/document-table";
 import { ProjectIcon } from "@/components/workspace/project-icon";
 import { UploadDropzone } from "@/components/workspace/upload-dropzone";
@@ -23,6 +26,7 @@ export function ProjectPage({ workspaceId, collectionId }: { workspaceId: string
   const project = useCollection(workspaceId, collectionId);
   const documents = useDocuments(workspaceId, collectionId);
   const [deleting, setDeleting] = useState(false);
+  const [inspected, setInspected] = useState<InspectedDocument | null>(null);
 
   if (project.isPending) {
     return (
@@ -58,6 +62,26 @@ export function ProjectPage({ workspaceId, collectionId }: { workspaceId: string
 
   const p = project.data;
   const graph = (p.graph as { enabled?: boolean } | undefined)?.enabled;
+  const documentsSection = (
+    <section aria-labelledby="docs-title" className="flex flex-col gap-3">
+      <h2 id="docs-title" className="text-sm font-semibold text-muted">
+        Documents
+      </h2>
+      {documents.isPending ? (
+        <LoadingRegion label="Loading documents" className="flex flex-col gap-2">
+          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-12 w-full" />
+        </LoadingRegion>
+      ) : documents.isError ? (
+        <ErrorState title="Can't load documents" message={describe(documents.error).message} detail={describe(documents.error).detail} onRetry={() => documents.refetch()} />
+      ) : documents.data.length === 0 ? (
+        <EmptyState title="Nothing here yet" description="Add a file above. It is processed in the background and becomes searchable when it shows as Ready." />
+      ) : (
+        <DocumentTable workspaceId={workspaceId} collectionId={collectionId} documents={documents.data} onPreview={(d) => setInspected({ id: d.id, title: d.title })} />
+      )}
+    </section>
+  );
+
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -88,26 +112,27 @@ export function ProjectPage({ workspaceId, collectionId }: { workspaceId: string
         <h2 id="add-title" className="text-sm font-semibold text-muted">
           Add documents
         </h2>
-        <UploadDropzone workspaceId={workspaceId} collectionId={collectionId} />
+        <UploadDropzone workspaceId={workspaceId} collectionId={collectionId} onPreview={setInspected} />
       </section>
 
-      <section aria-labelledby="docs-title" className="flex flex-col gap-3">
-        <h2 id="docs-title" className="text-sm font-semibold text-muted">
-          Documents
-        </h2>
-        {documents.isPending ? (
-          <LoadingRegion label="Loading documents" className="flex flex-col gap-2">
-            <Skeleton className="h-12 w-full" />
-            <Skeleton className="h-12 w-full" />
-          </LoadingRegion>
-        ) : documents.isError ? (
-          <ErrorState title="Can't load documents" message={describe(documents.error).message} detail={describe(documents.error).detail} onRetry={() => documents.refetch()} />
-        ) : documents.data.length === 0 ? (
-          <EmptyState title="Nothing here yet" description="Add a file above. It is processed in the background and becomes searchable when it shows as Ready." />
-        ) : (
-          <DocumentTable workspaceId={workspaceId} collectionId={collectionId} documents={documents.data} />
-        )}
-      </section>
+      {graph ? (
+        <Tabs defaultValue="documents">
+          <TabsList aria-label="Project sections">
+            <TabsTrigger value="documents">Documents</TabsTrigger>
+            <TabsTrigger value="graph">Knowledge graph</TabsTrigger>
+          </TabsList>
+          <TabsContent value="documents">
+            {documentsSection}
+          </TabsContent>
+          <TabsContent value="graph">
+            <GraphView workspaceId={workspaceId} collectionId={collectionId} />
+          </TabsContent>
+        </Tabs>
+      ) : (
+        documentsSection
+      )}
+
+      <DocumentInspector workspaceId={workspaceId} collectionId={collectionId} document={inspected} onClose={() => setInspected(null)} />
 
       <DeleteProjectDialog
         workspaceId={workspaceId}

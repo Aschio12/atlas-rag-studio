@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, RotateCw, Trash2 } from "lucide-react";
+import { Eye, FileText, RotateCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ const STATUS: Record<string, { label: string; tone: "success" | "info" | "danger
 };
 
 /** A project's documents with where each one is in processing, and what to do about a failure. */
-export function DocumentTable({ workspaceId, collectionId, documents }: { workspaceId: string; collectionId: string; documents: DocumentItem[] }) {
+export function DocumentTable({ workspaceId, collectionId, documents, onPreview }: { workspaceId: string; collectionId: string; documents: DocumentItem[]; onPreview?: (document: DocumentItem) => void }) {
   const remove = useDeleteDocument(workspaceId, collectionId);
   const retry = useRetryJob(workspaceId);
   const [deleting, setDeleting] = useState<DocumentItem | null>(null);
@@ -78,6 +78,11 @@ export function DocumentTable({ workspaceId, collectionId, documents }: { worksp
                   <td className="hidden px-4 py-3 text-muted sm:table-cell">{timeAgo(d.created_at)}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
+                      {d.status === "ready" && onPreview ? (
+                        <Button variant="ghost" size="icon-sm" aria-label={`Preview ${d.title}`} onClick={() => onPreview(d)}>
+                          <Eye aria-hidden className="size-4" />
+                        </Button>
+                      ) : null}
                       {d.status === "failed" && d.job ? (
                         <Button
                           variant="ghost"
