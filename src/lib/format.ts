@@ -51,3 +51,30 @@ export function truncate(text: string, length: number): string {
   }
   return `${cut.trimEnd()}…`;
 }
+
+/** 0.824 becomes "82%". */
+export function formatPercent(fraction: number): string {
+  return `${Math.round(Math.min(Math.max(fraction, 0), 1) * 100)}%`;
+}
+
+/** Milliseconds, as people say them: "420 ms", "1.8 s", "2 min 5 s". */
+export function formatDuration(ms: number): string {
+  if (!Number.isFinite(ms) || ms < 0) return "—";
+  if (ms < 1000) return `${Math.round(ms)} ms`;
+  const seconds = ms / 1000;
+  if (seconds < 10) return `${seconds.toFixed(1).replace(/\.0$/, "")} s`;
+  if (seconds < 60) return `${Math.round(seconds)} s`;
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.round(seconds - minutes * 60);
+  return rest ? `${minutes} min ${rest} s` : `${minutes} min`;
+}
+
+/** A small amount of money: fractions of a cent keep their digits ("$0.0012"). */
+export function formatMoney(amount: number, currency = "USD"): string {
+  const symbol = currency === "USD" ? "$" : `${currency} `;
+  if (amount === 0) return `${symbol}0`;
+  if (amount >= 1) return `${symbol}${amount.toFixed(2)}`;
+  if (amount >= 0.01) return `${symbol}${amount.toFixed(3)}`;
+  if (amount < 0.0001) return `under ${symbol}0.0001`;
+  return `${symbol}${amount.toFixed(4).replace(/0+$/, "")}`;
+}
