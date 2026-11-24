@@ -22,28 +22,18 @@ export function Composer({
   onStop,
   scopes,
   disabled,
-  initial,
 }: {
   busy: boolean;
   onSend: (content: string, options: SendOptions) => void;
   onStop: () => void;
   scopes: Scope[];
   disabled?: boolean;
-  /** Text to put in the box (a suggestion the reader chose); changing it replaces what is typed. */
-  initial?: { text: string; key: number } | null;
 }) {
   const id = useId();
   const [text, setText] = useState("");
   const [strategy, setStrategy] = useState<NonNullable<SendOptions["strategy"]>>("auto");
   const [scope, setScope] = useState("");
   const area = useRef<HTMLTextAreaElement>(null);
-  const [seen, setSeen] = useState<number | null>(null);
-
-  // a chosen suggestion fills the box once (setting state during render is React's way to follow a prop)
-  if (initial && initial.key !== seen) {
-    setSeen(initial.key);
-    setText(initial.text);
-  }
 
   useEffect(() => {
     const el = area.current;
@@ -78,6 +68,7 @@ export function Composer({
         rows={1}
         placeholder="Ask a question about your documents…"
         aria-invalid={tooLong || undefined}
+        disabled={disabled}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
