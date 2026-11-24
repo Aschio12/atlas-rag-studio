@@ -33,3 +33,33 @@ export function Tooltip({
     </TooltipPrimitive.Root>
   );
 }
+
+/**
+ * A hover card: richer than a tooltip (a title, a few lines), still read-only, and shown on
+ * keyboard focus too. Anything the reader must be able to click belongs somewhere else.
+ */
+export function HoverPreview({
+  content,
+  side = "top",
+  children,
+}: {
+  content: React.ReactNode;
+  side?: "top" | "right" | "bottom" | "left";
+  children: React.ReactElement;
+}) {
+  return (
+    <TooltipPrimitive.Root delayDuration={150}>
+      <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Content
+          side={side}
+          sideOffset={8}
+          collisionPadding={12}
+          className="z-50 max-w-80 animate-pop rounded-lg border border-border bg-surface p-3 text-left text-xs text-text shadow-pop"
+        >
+          {content}
+        </TooltipPrimitive.Content>
+      </TooltipPrimitive.Portal>
+    </TooltipPrimitive.Root>
+  );
+}
