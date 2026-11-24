@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { confidenceChip, costChip, faithfulnessChip, fromMessage, fromTurn, latencyChip, qualityChips } from "./answer-view";
+import { confidenceChip, costChip, faithfulnessChip, fromMessage, fromTurn, latencyChip, qualityChips, targetOf } from "./answer-view";
 import { applyEvent, newTurn } from "./chat-stream";
 import { formatDuration, formatMoney, formatPercent } from "./format";
 
@@ -126,5 +126,31 @@ describe("the two ways to get an answer", () => {
   it("copes with a message that has no metadata at all", () => {
     const view = fromMessage({ id: "m", role: "assistant", content: "x", created_at: "", feedback: null, citations: [], usage: null, retrieval_trace: null, metadata: null });
     expect(view).toMatchObject({ sources: [], confidence: null, grounding: null, related: [], abstained: false, feedback: null, runId: null });
+  });
+});
+
+describe("targetOf", () => {
+  const citation = { label: "S1", document_id: "d1", collection_id: "c1", title: "Billing", page: 3, heading_path: ["Refunds"], char_start: 100, char_end: 400, passages: [{ chunk_id: "k", char_start: 120, char_end: 200 }] };
+  const source = { label: "S1", title: "Billing", page: 3, heading_path: ["Refunds"], document_id: "d1", collection_id: "c1", char_start: 100, char_end: 400, chunk_ids: ["k"], passages: [], score: 0.9, tokens: 80, text: "  Refunds are issued within 14 days.  " };
+
+  it("joins the citation's exact span with the source's text", () => {
+    expect(targetOf("S1", { citations: [citation], sources: [source] })).toEqual({
+      label: "S1", collectionId: "c1", documentId: "d1", title: "Billing", page: 3, headingPath: ["Refunds"],
+      charStart: 100, charEnd: 400, passages: [{ char_start: 120, char_end: 200 }], snippet: "Refunds are issued within 14 days.",
+    });
+  });
+
+  it("works from a saved message, where the source has no text", () => {
+    const saved = targetOf("S1", { citations: [{ ...citation, collection_id: undefined }], sources: [{ ...source, text: undefined }] });
+    expect(saved).toMatchObject({ collectionId: "c1", snippet: null });
+  });
+
+  it("works from the source alone, before the citation arrives", () => {
+    expect(targetOf("S1", { citations: [], sources: [source] })).toMatchObject({ documentId: "d1", charStart: 100 });
+  });
+
+  it("is null for a label nobody knows, or a document that cannot be located", () => {
+    expect(targetOf("S9", { citations: [citation], sources: [source] })).toBeNull();
+    expect(targetOf("S1", { citations: [{ ...citation, collection_id: undefined }], sources: [] })).toBeNull();
   });
 });
