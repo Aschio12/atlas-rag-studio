@@ -12,7 +12,7 @@ export type RawStep = {
   input?: Record<string, unknown> | null;
   result_size?: number | null;
   latency_ms?: number | null;
-  tokens?: Record<string, number> | null;
+  tokens?: Record<string, unknown> | null;
   data?: Record<string, unknown> | null;
 };
 
@@ -57,6 +57,8 @@ const LABELS: Record<string, string> = {
 
 export const stepLabel = (kind: string) => LABELS[kind] ?? kind.charAt(0).toUpperCase() + kind.slice(1).replace(/_/g, " ");
 
+const numberOf = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+
 const SHORT = 280;
 
 function show(value: unknown): string {
@@ -83,8 +85,8 @@ export function timelineOf(raw: RawStep[]): Timeline {
   let prevCompletion = 0;
   let toolCalls = 0;
   const steps = sorted.map((step) => {
-    const prompt = step.tokens?.prompt;
-    const completion = step.tokens?.completion;
+    const prompt = numberOf(step.tokens?.prompt);
+    const completion = numberOf(step.tokens?.completion);
     const promptTokens = prompt === undefined ? 0 : Math.max(prompt - prevPrompt, 0);
     const completionTokens = completion === undefined ? 0 : Math.max(completion - prevCompletion, 0);
     if (prompt !== undefined) prevPrompt = prompt;
