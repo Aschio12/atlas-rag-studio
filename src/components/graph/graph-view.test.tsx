@@ -1,7 +1,7 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { json, mockApi, problem, renderWithQuery, WS, type Handler } from "@/test/api-mock";
+import { mockApi, problem, renderWithQuery, WS, type Handler } from "@/test/api-mock";
 import { GraphView } from "./graph-view";
 
 const CID = "33333333-3333-4333-8333-333333333333";
