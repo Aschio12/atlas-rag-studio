@@ -1,8 +1,8 @@
 # Atlas Studio
 
-The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, and keep an eye on agents, teams and background tasks.
+The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, ask questions and read the sources, look inside a retrieval, explore the knowledge graph, and keep an eye on agents, teams and background tasks.
 
-> **Status:** Phase 7 (the foundation) is built: design system, app shell, typed API client, sign-in, workspace home, workspace and project pages, tasks, calendar, and loading/empty/error states. The chat with citations (Phase 8) and the retrieval inspector come next; the sidebar and pages are laid out for them.
+> **Status:** Phases 7 and 8 are built. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
 
 ## Run it
 
@@ -27,14 +27,20 @@ The engine must be running and must allow this origin: in development it already
 src/app/(auth)/                 sign in and register
 src/app/(app)/w/                the signed-in app
    [workspaceId]/               home: project cards, templates, activity
-   [workspaceId]/projects/      the workspace page (tabs) and each project
+   [workspaceId]/chat           the chat (the conversation is in ?c=)
+   [workspaceId]/projects/      the workspace page (tabs) and each project (documents, knowledge graph)
    [workspaceId]/tasks, calendar
 src/app/design/                 the design system page (/design), public
 src/components/ui/              buttons, fields, cards, dialog, tabs, menus, toasts, states
 src/components/shell/           sidebar and rail, breadcrumbs, user card, app shell
-src/components/{home,workspace,tasks,auth}/   the screens
+src/components/chat/            messages, citations, the document viewer, inspector, agent timeline, feedback
+src/components/graph/           the knowledge graph view
+src/components/{home,workspace,tasks,auth}/   the screens (workspace also holds the upload and the document preview)
 src/lib/api/                    typed client, errors, token, query hooks
 src/lib/sse.ts                  server-sent events over fetch (the hook is beside it)
+src/lib/markdown.ts             the answer renderer's parser: plain data out, never HTML
+src/lib/chat-stream.ts          an answer's events folded into one state; use-chat.ts drives it
+src/lib/{inspector,timeline,graph,segments,jobs}.ts   the pure logic behind each screen
 docs/DESIGN.md                  the design direction
 ```
 
@@ -64,7 +70,15 @@ Light and dark themes (and "follow my system") are set before first paint, so th
 - **Never looked at in a browser, and never run against a live engine.** The tests run in jsdom (rendering, behaviour, roles and names, not layout or pixels) against a mocked `fetch`; `next build` type-checks and compiles every route, and the production server was started and its pages fetched. The request and response shapes come from the engine's own OpenAPI, so a mismatch is a compile error, and the engine's CORS and upload behaviour are tested on its side. Still, nobody has clicked through this on a screen: expect to adjust spacing and fix small things.
 - In jsdom a file upload cannot be inspected as multipart (its `FormData` does not travel through Node's `Request`); the form body is tested on its own.
 - Calendar and Automations are honest about the engine: it has no scheduler until a later phase, so Calendar records the past and Automations explains instead of pretending.
-- Phase 8 (chat, citations, the retrieval inspector) is not here. "My agents" lists runs started elsewhere (the API); asking questions from Studio comes with the chat.
+- **Phase 8 details worth knowing.**
+  - Answers are rendered by an in-house Markdown parser into React elements; there is no `innerHTML`, a link is followed only if it is http, https or mailto, and a test feeds it `<script>` and `javascript:` links. It supports what models write (headings, lists, tables, quotes, fenced code, bold, italic, links), not all of CommonMark. Code is not syntax-highlighted.
+  - A stopped answer is not saved: the engine stores a turn only when it finishes, so Stop keeps the words on screen but they are gone after a reload (the screen says so).
+  - The engine has no endpoint that suggests questions, so the starter chips are made in the browser from your project names, and follow-ups under an answer are the engine's own `related` questions.
+  - The inspector's "try other settings" re-runs the search with `record: false`, so nothing is saved. A follow-up's earlier turns are not sent, so a rewritten query can differ from the original; the panel says so.
+  - A saved answer's agent steps and retrieval trace are fetched only when you ask (they are large).
+  - The knowledge graph is built up as you click: the engine returns a project's best-connected entities and, for one entity at a time, its relations and passages. It is capped at 250 nodes on screen and is not an overview of a very large graph.
+  - Upload progress comes from the job's event stream, so it shows the engine's stages (reading, splitting, embedding, indexing). A browser cannot report how many bytes of an upload have been sent, so that first step is a spinner.
+  - "Report a bad answer" sets a thumbs-down (that is what puts it in the engine's review queue) and can add a test question to a golden set, unreviewed. It creates a set called "Reported answers" if there is none.
 - Accessibility: contrast and semantics are tested; no automated audit in a real browser and no screen-reader testing by a person.
 
 ## License

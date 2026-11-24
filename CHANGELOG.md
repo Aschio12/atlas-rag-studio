@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 8: chat and the retrieval inspector
+
+- 8.8 Upload: a progress bar per file from the job's event stream (stage in words, retry, a preview once ready); a document preview with the parsed text (pages, headings, warnings) and a paged chunk browser (kind filter, enrichment, "show in text").
+- 8.7 Feedback: thumbs, and "report a bad answer" into the review queue, optionally as an unreviewed test question for a golden set.
+- 8.6 Answer quality chips: confidence, faithfulness check, time and cost, each saying what it means on hover or focus.
+- 8.5 Knowledge graph: an interactive graph of a project's entities (a tab on the project page), with an entity list, type filter, pan and zoom, and the passages that mention the selected entity.
+- 8.4 Agent timeline: the steps of an agent answer as they arrive (or from the saved run), with time, tokens per step and expandable details.
+- 8.3 Retrieval inspector: the funnel from each search through fusion and reranking to what was kept, a score bar per passage, and a panel to run the same search again with other settings and compare.
+- 8.2 Citations: numbered chips in the answer with a hover preview; a click opens the document with the cited span marked and the exact passage highlighted.
+- 8.1 Chat: conversations, streaming answers, Markdown and code blocks, starter and follow-up chips, a composer with send and stop, mode and project choice.
+
 ## Phase 7: the Studio foundation
 
 - 7.7 Loading skeletons, empty states, error states with retry, an error boundary, a 404 page, an offline banner and a skip-to-content link on every page.

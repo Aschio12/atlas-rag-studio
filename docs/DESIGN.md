@@ -19,6 +19,11 @@ Every colour is a CSS variable with a light and a dark value; components never u
 - Honest placeholders: where the engine cannot do something yet (scheduled automations), the screen says so instead of pretending.
 - No text that sounds like marketing: short sentences, plain verbs.
 
-## Still to come (Phase 8)
+## The chat (Phase 8)
 
-Chat with streaming answers and clickable citations, and the Retrieval Inspector (dense, sparse, fused and reranked scores) with an agent step timeline.
+- **Sources are the point.** Every claim carries a numbered chip; hovering shows where it points, clicking opens the document with that passage highlighted. A chip for a source the engine does not know is plain text, never a dead button.
+- **Say what the number means.** Quality chips are words with a colour, never a colour alone, and each explains itself (confidence reasons, how many sentences lack a citation, where the time went).
+- **Bars are honest.** Scores from different stages are on different scales, so a bar is drawn against the best score of its own stage. The inspector never compares a cosine score with a BM25 score.
+- **Nothing the model writes becomes markup.** Answers are parsed into data and rendered as elements.
+- **A way in without a pointer.** The graph has an entity list that does everything the picture does; nodes are buttons you can tab to.
+- **Don't pretend.** A stopped answer says it was not saved; a lost live feed says the list below still updates; an answer saved without a trace says so.
