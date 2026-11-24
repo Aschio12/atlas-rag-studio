@@ -503,19 +503,20 @@ export function useGraphEntities(workspaceId: string, collectionId: string, q: s
   });
 }
 
-export function useGraphCommunities(workspaceId: string, collectionId: string) {
-  return useQuery({
-    queryKey: [...keys.graph(workspaceId, collectionId), "communities"],
+/** One entity with its relations and the passages that mention it. */
+export function entityQuery(workspaceId: string, collectionId: string, entityId: string) {
+  return {
+    queryKey: [...keys.graph(workspaceId, collectionId), "entity", entityId] as const,
+    staleTime: 5 * 60_000,
     queryFn: () =>
-      call(api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/communities", { params: { path: { workspace_id: workspaceId, collection_id: collectionId } } })),
-  });
+      call(
+        api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities/{entity_id}", {
+          params: { path: { workspace_id: workspaceId, collection_id: collectionId, entity_id: entityId } },
+        }),
+      ),
+  };
 }
 
-/** One entity with its relations and the passages that mention it (what expands a node). */
-export async function fetchEntity(workspaceId: string, collectionId: string, entityId: string) {
-  return call(
-    api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities/{entity_id}", {
-      params: { path: { workspace_id: workspaceId, collection_id: collectionId, entity_id: entityId } },
-    }),
-  );
+export function useEntity(workspaceId: string, collectionId: string, entityId: string | null) {
+  return useQuery({ ...entityQuery(workspaceId, collectionId, entityId ?? "none"), enabled: !!entityId });
 }

@@ -30,5 +30,3 @@ export type GoldenSet = S["SetBrief"];
 export type EntityBrief = S["EntityOut"];
 export type EntityDetail = S["EntityDetail"];
 export type GraphSummary = S["GraphSummary"];
-export type GraphSearchResult = S["GraphSearchOut"];
-export type Community = S["CommunityOut"];
