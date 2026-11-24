@@ -170,3 +170,44 @@ export function qualityChips(view: Pick<AnswerView, "confidence" | "grounding" |
     costChip(view.usage),
   ].filter((c): c is Chip => c !== null);
 }
+
+// ---- 8.2: where a citation points ---------------------------------------------------------------
+
+/** What the document viewer needs to open a document at the place an answer cited. */
+export type ViewerTarget = {
+  label: string;
+  collectionId: string;
+  documentId: string;
+  title: string;
+  page: number | null;
+  headingPath: string[];
+  charStart: number;
+  charEnd: number;
+  passages: { char_start: number; char_end: number }[];
+  /** The start of the passage text when it is known (live answers carry it; saved ones do not). */
+  snippet: string | null;
+};
+
+/** Join a citation with its source (the citation has the exact span, the source has the
+ * collection and the text); null if the label names neither, or the document cannot be located. */
+export function targetOf(label: string, view: Pick<AnswerView, "citations" | "sources">): ViewerTarget | null {
+  const citation = view.citations.find((c) => c.label === label);
+  const source = view.sources.find((s) => s.label === label);
+  const base = citation ?? source;
+  if (!base) return null;
+  const collectionId = citation?.collection_id ?? source?.collection_id;
+  if (!collectionId || !base.document_id) return null;
+  const passages = (citation?.passages ?? source?.passages ?? []).map((p) => ({ char_start: p.char_start, char_end: p.char_end }));
+  return {
+    label,
+    collectionId,
+    documentId: base.document_id,
+    title: base.title,
+    page: base.page ?? null,
+    headingPath: base.heading_path ?? [],
+    charStart: base.char_start,
+    charEnd: base.char_end,
+    passages,
+    snippet: source?.text ? source.text.trim() : null,
+  };
+}
