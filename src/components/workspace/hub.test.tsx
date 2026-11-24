@@ -81,7 +81,7 @@ describe("UploadDropzone", () => {
     await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(3));
     await waitFor(() => expect(within(list).queryByLabelText("Uploading")).toBeNull());
     expect(api.called("POST", `/v1/workspaces/${WS}/collections/${CID}/documents`)).toHaveLength(3);
-    expect(within(list).getAllByLabelText("Uploaded")).toHaveLength(2);
+    expect(within(list).getAllByLabelText("Ready")).toHaveLength(2); // this fake reply is a document that is ready already
     expect(within(list).getByLabelText("Failed").closest("li")).toHaveTextContent("This PDF could not be read");
   });
 
@@ -89,7 +89,7 @@ describe("UploadDropzone", () => {
     const api = mockApi({ "POST /v1/workspaces/:ws/collections/:cid/documents": () => json(doc(), 201) });
     renderWithQuery(<UploadDropzone workspaceId={WS} collectionId={CID} />);
     fireEvent.drop(screen.getByText("Drop files here, or choose them").closest("label")!, { dataTransfer: { files: [file("dropped.md")] } });
-    expect(await screen.findByText("dropped.md")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("dropped.md")).toBeInTheDocument());
     await waitFor(() => expect(api.called("POST", `/v1/workspaces/${WS}/collections/${CID}/documents`)).toHaveLength(1));
   });
 
