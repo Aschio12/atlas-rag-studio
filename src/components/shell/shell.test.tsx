@@ -43,6 +43,7 @@ describe("Sidebar", () => {
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(within(nav).getAllByRole("link").map((l) => l.textContent?.trim())).toEqual([
       "Home",
+      "Chat",
       "Projects",
       "Handbook",
       "Contracts",
@@ -91,7 +92,7 @@ describe("Sidebar", () => {
 
   it("as an icon rail keeps every page reachable by name and hides the labels and the project list", () => {
     wrap(<Sidebar {...sidebarProps({ collapsed: true })} />);
-    for (const name of ["Home", "Projects", "Agents", "Tasks", "Calendar"]) {
+    for (const name of ["Home", "Chat", "Projects", "Agents", "Tasks", "Calendar"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
     expect(screen.queryByText("Handbook")).toBeNull();

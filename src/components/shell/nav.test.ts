@@ -9,8 +9,8 @@ const active = (path: string, tab: string | null = null) =>
     .map((i) => i.key);
 
 describe("navItems", () => {
-  it("lists the five pages of a workspace in order", () => {
-    expect(navItems(ID).map((i) => i.label)).toEqual(["Home", "Projects", "Agents", "Tasks", "Calendar"]);
+  it("lists the six pages of a workspace in order", () => {
+    expect(navItems(ID).map((i) => i.label)).toEqual(["Home", "Chat", "Projects", "Agents", "Tasks", "Calendar"]);
     expect(items.home!.href).toBe("/w/ws-1");
     expect(items.projects!.href).toBe("/w/ws-1/projects");
     expect(items.agents!.href).toBe("/w/ws-1/projects?tab=agents");
@@ -23,6 +23,7 @@ describe("navItems", () => {
     expect(active("/w/ws-1/projects", "teams")).toEqual(["projects"]);
     expect(active("/w/ws-1/projects", "agents")).toEqual(["agents"]);
     expect(active("/w/ws-1/projects/abc")).toEqual(["projects"]); // a project is still under Projects
+    expect(active("/w/ws-1/chat")).toEqual(["chat"]);
     expect(active("/w/ws-1/tasks")).toEqual(["tasks"]);
     expect(active("/w/ws-1/calendar")).toEqual(["calendar"]);
   });
@@ -62,6 +63,7 @@ describe("breadcrumbsFor", () => {
   it("names the other pages", () => {
     expect(breadcrumbsFor("/w/ws-1/tasks", {}).at(-1)).toEqual({ label: "Tasks" });
     expect(breadcrumbsFor("/w/ws-1/calendar", {}).at(-1)).toEqual({ label: "Calendar" });
+    expect(breadcrumbsFor("/w/ws-1/chat", {}).at(-1)).toEqual({ label: "Chat" });
   });
 
   it("copes with a path it does not know", () => {
