@@ -22,12 +22,15 @@ export function Composer({
   onStop,
   scopes,
   disabled,
+  hideControls,
 }: {
   busy: boolean;
   onSend: (content: string, options: SendOptions) => void;
   onStop: () => void;
   scopes: Scope[];
   disabled?: boolean;
+  /** No mode or project pickers: an agent's test chat takes both from its form. */
+  hideControls?: boolean;
 }) {
   const id = useId();
   const [text, setText] = useState("");
@@ -79,12 +82,12 @@ export function Composer({
         className="max-h-[220px] w-full resize-none bg-transparent px-2 py-1.5 text-[15px] outline-none placeholder:text-faint"
       />
       <div className="flex flex-wrap items-center gap-2 px-1 pt-1">
-        <Select aria-label="Mode" value={strategy} onChange={(e) => setStrategy(e.target.value as typeof strategy)} className="h-8 w-auto py-0 text-xs">
+        {hideControls ? null : <Select aria-label="Mode" value={strategy} onChange={(e) => setStrategy(e.target.value as typeof strategy)} className="h-8 w-auto py-0 text-xs">
           <option value="auto">Auto</option>
           <option value="simple">Simple</option>
           <option value="agent">Agent</option>
-        </Select>
-        {scopes.length > 1 ? (
+        </Select>}
+        {!hideControls && scopes.length > 1 ? (
           <Select aria-label="Project" value={scope} onChange={(e) => setScope(e.target.value)} className="h-8 w-auto max-w-48 py-0 text-xs">
             <option value="">All projects</option>
             {scopes.map((s) => (
