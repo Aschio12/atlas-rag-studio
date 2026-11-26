@@ -467,10 +467,15 @@ export function usePromoteAnswer(workspaceId: string) {
 
 // ---- runs (the agent's steps), search (the inspector's re-run) and the knowledge graph ---------
 
-export function useRun(workspaceId: string, runId: string | null) {
+export function useRun(workspaceId: string, runId: string | null, opts: { live?: boolean } = {}) {
   return useQuery({
     queryKey: keys.run(workspaceId, runId ?? "none"),
     enabled: !!runId,
+    // with `live`, look again every couple of seconds until the run has ended
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return opts.live && (status === "running" || status === "queued") ? 2000 : false;
+    },
     queryFn: () => call(api.client.GET("/v1/workspaces/{workspace_id}/runs/{run_id}", { params: { path: { workspace_id: workspaceId, run_id: runId! } } })),
   });
 }
