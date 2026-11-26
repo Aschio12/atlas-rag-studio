@@ -21,78 +21,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/auth/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Login */
-        post: operations["login_v1_auth_login_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Me */
-        get: operations["me_v1_auth_me_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/auth/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Register */
-        post: operations["register_v1_auth_register_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/prompts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Prompts
-         * @description Every version of every prompt, with its text and content hash. An answer's `prompt` field
-         *     (`answer@1#3f2a9c1d`) names the exact one that produced it.
-         */
-        get: operations["list_prompts_v1_prompts_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/providers": {
         parameters: {
             query?: never;
@@ -156,6 +84,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register */
+        post: operations["register_v1_auth_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_v1_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_v1_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/workspaces": {
         parameters: {
             query?: never;
@@ -203,57 +182,6 @@ export interface paths {
          * @description Rename a workspace (admin or owner). The slug is permanent.
          */
         patch: operations["update_workspace_v1_workspaces__workspace_id__patch"];
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/answer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Answer
-         * @description Answer a question using only the workspace's documents, with citations.
-         *
-         *     The reply says what it is based on: `citations` map every `[S1]` in the text to a document,
-         *     page and character span; `confidence` is a badge with its reasons; when the documents do not
-         *     contain the answer, `abstained` is true and the closest sources are listed in `related`.
-         *
-         *     With `"stream": true` the reply is server-sent events: `retrieval` (sources found, before any
-         *     text), `token`, `citation` (first time a source is cited), then `done` with the final checked
-         *     answer (use its `answer`, which can differ from the streamed text where invalid citations were
-         *     removed) or `error`.
-         */
-        post: operations["answer_v1_workspaces__workspace_id__answer_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/chunking/preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Preview Chunking
-         * @description Chunk some text with a strategy and settings and show the result, storing nothing. Use it
-         *     to pick sizes before creating a collection. `contextual` is not offered here because it
-         *     would spend LLM calls on every request.
-         */
-        post: operations["preview_chunking_v1_workspaces__workspace_id__chunking_preview_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/v1/workspaces/{workspace_id}/collections": {
@@ -371,7 +299,7 @@ export interface paths {
         patch: operations["update_document_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__patch"];
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/chunks": {
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/parsed": {
         parameters: {
             query?: never;
             header?: never;
@@ -379,11 +307,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * List Chunks
-         * @description The chunks stored for a document, in order. Parents (parent-child strategy) are listed
-         *     too; filter with `kind`.
+         * Get Parsed
+         * @description The parsed text with its page map and headings: what chunking and citations index into.
          */
-        get: operations["list_chunks_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__chunks_get"];
+        get: operations["get_parsed_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__parsed_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -409,7 +336,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/parsed": {
+    "/v1/workspaces/{workspace_id}/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Jobs */
+        get: operations["list_jobs_v1_workspaces__workspace_id__jobs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Job */
+        get: operations["get_job_v1_workspaces__workspace_id__jobs__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/jobs/{job_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retry Job
+         * @description Re-run a failed job with a fresh attempt budget.
+         */
+        post: operations["retry_job_v1_workspaces__workspace_id__jobs__job_id__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/jobs/{job_id}/events": {
         parameters: {
             query?: never;
             header?: never;
@@ -417,12 +398,57 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get Parsed
-         * @description The parsed text with its page map and headings: what chunking and citations index into.
+         * Job Events
+         * @description Server-sent events: one `job` event now and another whenever state, progress, attempts or
+         *     error change, ending after `done`/`failed`. Browsers' `EventSource` cannot send an
+         *     Authorization header, so use `fetch()` streaming (the Studio does) or any SSE client that can.
          */
-        get: operations["get_parsed_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__parsed_get"];
+        get: operations["job_events_v1_workspaces__workspace_id__jobs__job_id__events_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/documents/{document_id}/chunks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Chunks
+         * @description The chunks stored for a document, in order. Parents (parent-child strategy) are listed
+         *     too; filter with `kind`.
+         */
+        get: operations["list_chunks_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__chunks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/chunking/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Chunking
+         * @description Chunk some text with a strategy and settings and show the result, storing nothing. Use it
+         *     to pick sizes before creating a collection. `contextual` is not offered here because it
+         *     would spend LLM calls on every request.
+         */
+        post: operations["preview_chunking_v1_workspaces__workspace_id__chunking_preview_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -449,87 +475,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Graph Summary
-         * @description The collection's graph settings and state, its size and its best-connected entities.
-         */
-        get: operations["graph_summary_v1_workspaces__workspace_id__collections__collection_id__graph_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/communities": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Communities
-         * @description The clusters of related entities with their summaries, largest first.
-         */
-        get: operations["list_communities_v1_workspaces__workspace_id__collections__collection_id__graph_communities_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Entities
-         * @description Entities, most mentioned first; `q` matches names and aliases.
-         */
-        get: operations["list_entities_v1_workspaces__workspace_id__collections__collection_id__graph_entities_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities/{entity_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Entity Detail
-         * @description An entity with its relations (both directions) and the passages that mention it.
-         */
-        get: operations["entity_detail_v1_workspaces__workspace_id__collections__collection_id__graph_entities__entity_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/rebuild": {
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/reindex": {
         parameters: {
             query?: never;
             header?: never;
@@ -539,34 +485,12 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Rebuild
-         * @description Recompute the communities now (they are also rebuilt automatically after a quiet moment
-         *     whenever documents change the graph). To re-extract entities from the documents, re-index
-         *     the collection.
+         * Reindex Collection
+         * @description Apply new chunking / enrichment / embedding settings (optional) and rebuild every
+         *     document. Refused while any document is still processing, so no document ends up half old
+         *     and half new.
          */
-        post: operations["rebuild_v1_workspaces__workspace_id__collections__collection_id__graph_rebuild_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Graph Search
-         * @description Search through the graph alone and show how it got there: the entities, relations and
-         *     communities matched and the passages they point to. (A normal search can include the graph:
-         *     `graph: {"enabled": true}`.)
-         */
-        post: operations["graph_search_v1_workspaces__workspace_id__collections__collection_id__graph_search_post"];
+        post: operations["reindex_collection_v1_workspaces__workspace_id__collections__collection_id__reindex_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -589,28 +513,6 @@ export interface paths {
         get: operations["index_status_v1_workspaces__workspace_id__collections__collection_id__index_get"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/collections/{collection_id}/reindex": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Reindex Collection
-         * @description Apply new chunking / enrichment / embedding settings (optional) and rebuild every
-         *     document. Refused while any document is still processing, so no document ends up half old
-         *     and half new.
-         */
-        post: operations["reindex_collection_v1_workspaces__workspace_id__collections__collection_id__reindex_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -677,6 +579,208 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Workspace Sources
+         * @description Every connector in the workspace, with the collection it feeds (the import hub).
+         */
+        get: operations["list_workspace_sources_v1_workspaces__workspace_id__sources_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Search
+         * @description Find the passages that best match a query, across the workspace's collections (or only
+         *     the ones named), narrowed by optional metadata filters. Each hit carries its scores and the
+         *     reasons it was chosen; `trace` shows what every stage did.
+         */
+        post: operations["search_v1_workspaces__workspace_id__search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/search/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Filterable Fields
+         * @description The fields a search can filter on: the built-in ones, and the document attributes that
+         *     exist in this workspace (`attr.<name>`), each with the operators it accepts and the values
+         *     seen. This is also what the self-query step shows the model.
+         */
+        get: operations["filterable_fields_v1_workspaces__workspace_id__search_fields_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/retrievals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Retrievals
+         * @description Recent searches, newest first (yours; admins see everyone's).
+         */
+        get: operations["list_retrievals_v1_workspaces__workspace_id__retrievals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/retrievals/{retrieval_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Retrieval
+         * @description One saved search with its full trace: every stage, its candidates, scores and reasons.
+         *     Passage text is not stored; fetch chunks by id for it.
+         */
+        get: operations["get_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Retrieval */
+        delete: operations["delete_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer
+         * @description Answer a question using only the workspace's documents, with citations.
+         *
+         *     The reply says what it is based on: `citations` map every `[S1]` in the text to a document,
+         *     page and character span; `confidence` is a badge with its reasons; when the documents do not
+         *     contain the answer, `abstained` is true and the closest sources are listed in `related`.
+         *
+         *     With `"stream": true` the reply is server-sent events: `retrieval` (sources found, before any
+         *     text), `token`, `citation` (first time a source is cited), then `done` with the final checked
+         *     answer (use its `answer`, which can differ from the streamed text where invalid citations were
+         *     removed) or `error`.
+         */
+        post: operations["answer_v1_workspaces__workspace_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/policy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Policy
+         * @description The rules answers in this workspace follow (defaults for a workspace that set none).
+         */
+        get: operations["get_policy_v1_workspaces__workspace_id__policy_get"];
+        /**
+         * Set Policy
+         * @description Replace the workspace's content rules: house instructions, blocked terms, a disclaimer and
+         *     the defaults for PII redaction and prompt-injection handling. Applies to the next answer.
+         */
+        put: operations["set_policy_v1_workspaces__workspace_id__policy_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Facts
+         * @description Everything the assistant is told in this workspace, enabled or not.
+         */
+        get: operations["list_facts_v1_workspaces__workspace_id__memory_get"];
+        put?: never;
+        /** Add Fact */
+        post: operations["add_fact_v1_workspaces__workspace_id__memory_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/memory/{fact_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Fact */
+        delete: operations["delete_fact_v1_workspaces__workspace_id__memory__fact_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Fact
+         * @description Edit a fact, or switch it off without losing it (`enabled: false`).
+         */
+        patch: operations["update_fact_v1_workspaces__workspace_id__memory__fact_id__patch"];
         trace?: never;
     };
     "/v1/workspaces/{workspace_id}/conversations": {
@@ -761,7 +865,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/eval/compare": {
+    "/v1/prompts": {
         parameters: {
             query?: never;
             header?: never;
@@ -769,432 +873,14 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Compare Runs
-         * @description How two completed runs differ, metric by metric.
+         * List Prompts
+         * @description Every version of every prompt, with its text and content hash. An answer's `prompt` field
+         *     (`answer@1#3f2a9c1d`) names the exact one that produced it.
          */
-        get: operations["compare_runs_v1_workspaces__workspace_id__eval_compare_get"];
+        get: operations["list_prompts_v1_prompts_get"];
         put?: never;
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/feedback": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Feedback
-         * @description Your answers marked thumbs-down, with the question each answered. Private to you.
-         */
-        get: operations["list_feedback_v1_workspaces__workspace_id__eval_feedback_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Runs */
-        get: operations["list_runs_v1_workspaces__workspace_id__eval_runs_get"];
-        put?: never;
-        /**
-         * Start Run
-         * @description Evaluate the workspace's collections on a golden set. Returns at once; poll the run.
-         */
-        post: operations["start_run_v1_workspaces__workspace_id__eval_runs_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/runs/{run_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Run */
-        get: operations["get_run_v1_workspaces__workspace_id__eval_runs__run_id__get"];
-        put?: never;
-        post?: never;
-        /** Delete Run */
-        delete: operations["delete_run_v1_workspaces__workspace_id__eval_runs__run_id__delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/runs/{run_id}/report.md": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Run Report
-         * @description The report as Markdown, ready to paste into a README or a pull request.
-         */
-        get: operations["run_report_v1_workspaces__workspace_id__eval_runs__run_id__report_md_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Sets */
-        get: operations["list_sets_v1_workspaces__workspace_id__eval_sets_get"];
-        put?: never;
-        /** Create Set */
-        post: operations["create_set_v1_workspaces__workspace_id__eval_sets_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Set */
-        get: operations["get_set_v1_workspaces__workspace_id__eval_sets__set_id__get"];
-        put?: never;
-        post?: never;
-        /** Delete Set */
-        delete: operations["delete_set_v1_workspaces__workspace_id__eval_sets__set_id__delete"];
-        options?: never;
-        head?: never;
-        /** Update Set */
-        patch: operations["update_set_v1_workspaces__workspace_id__eval_sets__set_id__patch"];
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Export Set
-         * @description The set as JSONL, the format `atlas eval` reads.
-         */
-        get: operations["export_set_v1_workspaces__workspace_id__eval_sets__set_id__export_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/import": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Import Items */
-        post: operations["import_items_v1_workspaces__workspace_id__eval_sets__set_id__import_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Item */
-        post: operations["add_item_v1_workspaces__workspace_id__eval_sets__set_id__items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/items/{ref}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete Item */
-        delete: operations["delete_item_v1_workspaces__workspace_id__eval_sets__set_id__items__ref__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Update Item
-         * @description Edit a question. Setting `reviewed` is how a person signs off a drafted or promoted one.
-         */
-        patch: operations["update_item_v1_workspaces__workspace_id__eval_sets__set_id__items__ref__patch"];
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/promote": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Promote
-         * @description Make a thumbs-down answer a test. The question is the one that was asked; you say where the
-         *     right answer is (or that the documents cannot answer it). It starts unreviewed.
-         */
-        post: operations["promote_v1_workspaces__workspace_id__eval_sets__set_id__promote_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Jobs */
-        get: operations["list_jobs_v1_workspaces__workspace_id__jobs_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/jobs/{job_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Job */
-        get: operations["get_job_v1_workspaces__workspace_id__jobs__job_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/jobs/{job_id}/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Job Events
-         * @description Server-sent events: one `job` event now and another whenever state, progress, attempts or
-         *     error change, ending after `done`/`failed`. Browsers' `EventSource` cannot send an
-         *     Authorization header, so use `fetch()` streaming (the Studio does) or any SSE client that can.
-         */
-        get: operations["job_events_v1_workspaces__workspace_id__jobs__job_id__events_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/jobs/{job_id}/retry": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Retry Job
-         * @description Re-run a failed job with a fresh attempt budget.
-         */
-        post: operations["retry_job_v1_workspaces__workspace_id__jobs__job_id__retry_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/memory": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Facts
-         * @description Everything the assistant is told in this workspace, enabled or not.
-         */
-        get: operations["list_facts_v1_workspaces__workspace_id__memory_get"];
-        put?: never;
-        /** Add Fact */
-        post: operations["add_fact_v1_workspaces__workspace_id__memory_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/memory/{fact_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Delete Fact */
-        delete: operations["delete_fact_v1_workspaces__workspace_id__memory__fact_id__delete"];
-        options?: never;
-        head?: never;
-        /**
-         * Update Fact
-         * @description Edit a fact, or switch it off without losing it (`enabled: false`).
-         */
-        patch: operations["update_fact_v1_workspaces__workspace_id__memory__fact_id__patch"];
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/policy": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Policy
-         * @description The rules answers in this workspace follow (defaults for a workspace that set none).
-         */
-        get: operations["get_policy_v1_workspaces__workspace_id__policy_get"];
-        /**
-         * Set Policy
-         * @description Replace the workspace's content rules: house instructions, blocked terms, a disclaimer and
-         *     the defaults for PII redaction and prompt-injection handling. Applies to the next answer.
-         */
-        put: operations["set_policy_v1_workspaces__workspace_id__policy_put"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/research": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Start Research
-         * @description Start a deep research job: the question is split into sub-questions, each is searched in
-         *     parallel, and the findings are written up as a Markdown report with validated citations.
-         *     Returns at once; follow it at `events` or read `GET .../runs/{run_id}` when it is done.
-         */
-        post: operations["start_research_v1_workspaces__workspace_id__research_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/retrievals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Retrievals
-         * @description Recent searches, newest first (yours; admins see everyone's).
-         */
-        get: operations["list_retrievals_v1_workspaces__workspace_id__retrievals_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/retrievals/{retrieval_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Retrieval
-         * @description One saved search with its full trace: every stage, its candidates, scores and reasons.
-         *     Passage text is not stored; fetch chunks by id for it.
-         */
-        get: operations["get_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__get"];
-        put?: never;
-        post?: never;
-        /** Delete Retrieval */
-        delete: operations["delete_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1241,26 +927,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/runs/{run_id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Cancel Run
-         * @description Stop a run that is still working. A finished run is left as it is.
-         */
-        post: operations["cancel_run_v1_workspaces__workspace_id__runs__run_id__cancel_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/workspaces/{workspace_id}/runs/{run_id}/events": {
         parameters: {
             query?: never;
@@ -1283,7 +949,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/search": {
+    "/v1/workspaces/{workspace_id}/runs/{run_id}/cancel": {
         parameters: {
             query?: never;
             header?: never;
@@ -1293,52 +959,32 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Search
-         * @description Find the passages that best match a query, across the workspace's collections (or only
-         *     the ones named), narrowed by optional metadata filters. Each hit carries its scores and the
-         *     reasons it was chosen; `trace` shows what every stage did.
+         * Cancel Run
+         * @description Stop a run that is still working. A finished run is left as it is.
          */
-        post: operations["search_v1_workspaces__workspace_id__search_post"];
+        post: operations["cancel_run_v1_workspaces__workspace_id__runs__run_id__cancel_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/workspaces/{workspace_id}/search/fields": {
+    "/v1/workspaces/{workspace_id}/research": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
+        get?: never;
+        put?: never;
         /**
-         * Filterable Fields
-         * @description The fields a search can filter on: the built-in ones, and the document attributes that
-         *     exist in this workspace (`attr.<name>`), each with the operators it accepts and the values
-         *     seen. This is also what the self-query step shows the model.
+         * Start Research
+         * @description Start a deep research job: the question is split into sub-questions, each is searched in
+         *     parallel, and the findings are written up as a Markdown report with validated citations.
+         *     Returns at once; follow it at `events` or read `GET .../runs/{run_id}` when it is done.
          */
-        get: operations["filterable_fields_v1_workspaces__workspace_id__search_fields_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/workspaces/{workspace_id}/teams": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Teams */
-        get: operations["list_teams_v1_workspaces__workspace_id__teams_get"];
-        put?: never;
-        /** Create Team */
-        post: operations["create_team_v1_workspaces__workspace_id__teams_post"];
+        post: operations["start_research_v1_workspaces__workspace_id__research_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1359,6 +1005,24 @@ export interface paths {
         get: operations["team_template_v1_workspaces__workspace_id__teams_template_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/teams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Teams */
+        get: operations["list_teams_v1_workspaces__workspace_id__teams_get"];
+        put?: never;
+        /** Create Team */
+        post: operations["create_team_v1_workspaces__workspace_id__teams_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1404,10 +1068,638 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/workspaces/{workspace_id}/agents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Agents */
+        get: operations["list_agents_v1_workspaces__workspace_id__agents_get"];
+        put?: never;
+        /** Create Agent */
+        post: operations["create_agent_v1_workspaces__workspace_id__agents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/agents/{agent_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Agent */
+        get: operations["read_agent_v1_workspaces__workspace_id__agents__agent_id__get"];
+        /** Update Agent */
+        put: operations["update_agent_v1_workspaces__workspace_id__agents__agent_id__put"];
+        post?: never;
+        /**
+         * Delete Agent
+         * @description Automations that used the agent stay, and say it is gone when they next run.
+         */
+        delete: operations["delete_agent_v1_workspaces__workspace_id__agents__agent_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/agent-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Agent Options */
+        get: operations["agent_options_v1_workspaces__workspace_id__agent_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/agent-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Templates */
+        get: operations["list_templates_v1_workspaces__workspace_id__agent_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/agent-templates/{key}/clone": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Clone Template
+         * @description Copy a template into the workspace: a new collection with its sample documents (which are
+         *     processed like any upload) and an agent limited to that collection.
+         */
+        post: operations["clone_template_v1_workspaces__workspace_id__agent_templates__key__clone_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Automations */
+        get: operations["list_automations_v1_workspaces__workspace_id__automations_get"];
+        put?: never;
+        /** Create Automation */
+        post: operations["create_automation_v1_workspaces__workspace_id__automations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Automation Options */
+        get: operations["automation_options_v1_workspaces__workspace_id__automations_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations/{automation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Automation */
+        put: operations["update_automation_v1_workspaces__workspace_id__automations__automation_id__put"];
+        post?: never;
+        /** Delete Automation */
+        delete: operations["delete_automation_v1_workspaces__workspace_id__automations__automation_id__delete"];
+        options?: never;
+        head?: never;
+        /** Set Enabled */
+        patch: operations["set_enabled_v1_workspaces__workspace_id__automations__automation_id__patch"];
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations/{automation_id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run Now */
+        post: operations["run_now_v1_workspaces__workspace_id__automations__automation_id__run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations/{automation_id}/rotate-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rotate Token
+         * @description Replace the webhook secret. The old one stops working at once.
+         */
+        post: operations["rotate_token_v1_workspaces__workspace_id__automations__automation_id__rotate_token_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/automations/{automation_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Automation Runs */
+        get: operations["list_automation_runs_v1_workspaces__workspace_id__automations__automation_id__runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/hooks/{automation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Webhook
+         * @description Fire a webhook automation. Send its secret in `X-Atlas-Token`; no sign-in is involved.
+         *     The request body is not read: nothing from the caller reaches the model.
+         */
+        post: operations["webhook_v1_hooks__automation_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sets */
+        get: operations["list_sets_v1_workspaces__workspace_id__eval_sets_get"];
+        put?: never;
+        /** Create Set */
+        post: operations["create_set_v1_workspaces__workspace_id__eval_sets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Set */
+        get: operations["get_set_v1_workspaces__workspace_id__eval_sets__set_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Set */
+        delete: operations["delete_set_v1_workspaces__workspace_id__eval_sets__set_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Set */
+        patch: operations["update_set_v1_workspaces__workspace_id__eval_sets__set_id__patch"];
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Item */
+        post: operations["add_item_v1_workspaces__workspace_id__eval_sets__set_id__items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Items */
+        post: operations["import_items_v1_workspaces__workspace_id__eval_sets__set_id__import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Set
+         * @description The set as JSONL, the format `atlas eval` reads.
+         */
+        get: operations["export_set_v1_workspaces__workspace_id__eval_sets__set_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/items/{ref}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_v1_workspaces__workspace_id__eval_sets__set_id__items__ref__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Item
+         * @description Edit a question. Setting `reviewed` is how a person signs off a drafted or promoted one.
+         */
+        patch: operations["update_item_v1_workspaces__workspace_id__eval_sets__set_id__items__ref__patch"];
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Feedback
+         * @description Your answers marked thumbs-down, with the question each answered. Private to you.
+         */
+        get: operations["list_feedback_v1_workspaces__workspace_id__eval_feedback_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/sets/{set_id}/promote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Promote
+         * @description Make a thumbs-down answer a test. The question is the one that was asked; you say where the
+         *     right answer is (or that the documents cannot answer it). It starts unreviewed.
+         */
+        post: operations["promote_v1_workspaces__workspace_id__eval_sets__set_id__promote_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Runs */
+        get: operations["list_runs_v1_workspaces__workspace_id__eval_runs_get"];
+        put?: never;
+        /**
+         * Start Run
+         * @description Evaluate the workspace's collections on a golden set. Returns at once; poll the run.
+         */
+        post: operations["start_run_v1_workspaces__workspace_id__eval_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Compare Runs
+         * @description How two completed runs differ, metric by metric.
+         */
+        get: operations["compare_runs_v1_workspaces__workspace_id__eval_compare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Run */
+        get: operations["get_run_v1_workspaces__workspace_id__eval_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Run */
+        delete: operations["delete_run_v1_workspaces__workspace_id__eval_runs__run_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/eval/runs/{run_id}/report.md": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Run Report
+         * @description The report as Markdown, ready to paste into a README or a pull request.
+         */
+        get: operations["run_report_v1_workspaces__workspace_id__eval_runs__run_id__report_md_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Graph Summary
+         * @description The collection's graph settings and state, its size and its best-connected entities.
+         */
+        get: operations["graph_summary_v1_workspaces__workspace_id__collections__collection_id__graph_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Entities
+         * @description Entities, most mentioned first; `q` matches names and aliases.
+         */
+        get: operations["list_entities_v1_workspaces__workspace_id__collections__collection_id__graph_entities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/entities/{entity_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Entity Detail
+         * @description An entity with its relations (both directions) and the passages that mention it.
+         */
+        get: operations["entity_detail_v1_workspaces__workspace_id__collections__collection_id__graph_entities__entity_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/communities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Communities
+         * @description The clusters of related entities with their summaries, largest first.
+         */
+        get: operations["list_communities_v1_workspaces__workspace_id__collections__collection_id__graph_communities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/rebuild": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rebuild
+         * @description Recompute the communities now (they are also rebuilt automatically after a quiet moment
+         *     whenever documents change the graph). To re-extract entities from the documents, re-index
+         *     the collection.
+         */
+        post: operations["rebuild_v1_workspaces__workspace_id__collections__collection_id__graph_rebuild_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workspaces/{workspace_id}/collections/{collection_id}/graph/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Graph Search
+         * @description Search through the graph alone and show how it got there: the entities, relations and
+         *     communities matched and the passages they point to. (A normal search can include the graph:
+         *     `graph: {"enabled": true}`.)
+         */
+        post: operations["graph_search_v1_workspaces__workspace_id__collections__collection_id__graph_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AgentBody */
+        AgentBody: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Persona
+             * @default
+             */
+            persona: string;
+            config?: components["schemas"]["AgentConfig"];
+        };
+        /** AgentConfig */
+        AgentConfig: {
+            /**
+             * Collection Ids
+             * @description Empty means every collection
+             */
+            collection_ids?: string[];
+            /**
+             * Tools
+             * @description Default: every tool the workspace allows
+             */
+            tools?: string[] | null;
+            /** Model */
+            model?: string | null;
+            /**
+             * Strategy
+             * @default auto
+             * @enum {string}
+             */
+            strategy: "simple" | "auto" | "agent";
+            /**
+             * Temperature
+             * @default 0.1
+             */
+            temperature: number;
+            retrieval?: components["schemas"]["AgentRetrieval"];
+            /**
+             * Suggestions
+             * @description Starter questions for its test chat
+             */
+            suggestions?: string[];
+        };
         /**
          * AgentOptions
          * @description Limits and switches for an agent run. Every limit ends a run gracefully: the agent stops
@@ -1415,17 +1707,11 @@ export interface components {
          */
         AgentOptions: {
             /**
-             * Corrective
-             * @description Rewrite, widen or change source when results are poor
-             * @default true
+             * Max Steps
+             * @description Most things the plan may look up
+             * @default 4
              */
-            corrective: boolean;
-            /**
-             * Max Corrections
-             * @description Corrective attempts per plan step
-             * @default 2
-             */
-            max_corrections: number;
+            max_steps: number;
             /**
              * Max Iterations
              * @description Most search-grade-rewrite cycles
@@ -1439,17 +1725,10 @@ export interface components {
              */
             max_llm_calls: number;
             /**
-             * Max Regenerations
-             * @description Rewrites of an answer that failed it
-             * @default 1
+             * Max Tool Calls
+             * @default 10
              */
-            max_regenerations: number;
-            /**
-             * Max Steps
-             * @description Most things the plan may look up
-             * @default 4
-             */
-            max_steps: number;
+            max_tool_calls: number;
             /**
              * Max Tokens
              * @description Prompt plus completion
@@ -1457,10 +1736,22 @@ export interface components {
              */
             max_tokens: number;
             /**
-             * Max Tool Calls
-             * @default 10
+             * Timeout S
+             * @default 90
              */
-            max_tool_calls: number;
+            timeout_s: number;
+            /**
+             * Corrective
+             * @description Rewrite, widen or change source when results are poor
+             * @default true
+             */
+            corrective: boolean;
+            /**
+             * Max Corrections
+             * @description Corrective attempts per plan step
+             * @default 2
+             */
+            max_corrections: number;
             /**
              * Min Relevant
              * @description Relevant passages a step needs
@@ -1468,10 +1759,17 @@ export interface components {
              */
             min_relevant: number;
             /**
-             * Timeout S
-             * @default 90
+             * Verify
+             * @description Check every claim against its sources after answering
+             * @default true
              */
-            timeout_s: number;
+            verify: boolean;
+            /**
+             * Max Regenerations
+             * @description Rewrites of an answer that failed it
+             * @default 1
+             */
+            max_regenerations: number;
             /**
              * Tools
              * @description Tools the agent may use; default: every configured tool the workspace allows
@@ -1483,66 +1781,123 @@ export interface components {
              * @default 5
              */
             top_k: number;
+        };
+        /** AgentOptionsOut */
+        AgentOptionsOut: {
             /**
-             * Verify
-             * @description Check every claim against its sources after answering
-             * @default true
+             * Models
+             * @description The first is the default
              */
-            verify: boolean;
+            models: string[];
+            /**
+             * Tools
+             * @description Configured here and allowed by the workspace
+             */
+            tools: components["schemas"]["AgentToolOut"][];
+            /** Reranker */
+            reranker: boolean;
+        };
+        /** AgentOut */
+        AgentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Persona */
+            persona: string;
+            config: components["schemas"]["AgentConfig"];
+            /** Template */
+            template: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** AgentRetrieval */
+        AgentRetrieval: {
+            /**
+             * Mode
+             * @default hybrid
+             * @enum {string}
+             */
+            mode: "hybrid" | "dense" | "sparse";
+            /**
+             * Top K
+             * @default 8
+             */
+            top_k: number;
+            /**
+             * Rerank
+             * @description Default: when the server has a reranker
+             */
+            rerank?: boolean | null;
+            /**
+             * Graph
+             * @default false
+             */
+            graph: boolean;
+        };
+        /** AgentTemplateOut */
+        AgentTemplateOut: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Tagline */
+            tagline: string;
+            /** Persona */
+            persona: string;
+            /** Suggestions */
+            suggestions: string[];
+            /** Documents */
+            documents: string[];
+        };
+        /** AgentToolOut */
+        AgentToolOut: {
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
         };
         /** AnswerOut */
         AnswerOut: {
+            /** Answer */
+            answer: string;
             /**
              * Abstained
              * @description True when the answer is 'I couldn't find this'
              */
             abstained: boolean;
             /**
-             * Agent
-             * @description How an agent run went: route, plan, budget
+             * Refused
+             * @description True when a workspace rule or guardrail stopped the answer
              */
-            agent?: {
-                [key: string]: unknown;
-            } | null;
-            /** Answer */
-            answer: string;
-            /** Citations */
-            citations: components["schemas"]["CitationOut"][];
-            confidence: components["schemas"]["ConfidenceOut"];
-            /** Grounding */
-            grounding: {
-                [key: string]: unknown;
-            } | null;
-            /** Guardrails */
-            guardrails: {
-                [key: string]: unknown;
-            };
-            /** Inferred Filters */
-            inferred_filters: components["schemas"]["MetadataFilter"][];
-            /**
-             * Memory
-             * @description What the prompt carried: facts, summary, turns
-             */
-            memory: {
-                [key: string]: unknown;
-            };
-            /** Model */
-            model: string;
-            /**
-             * Prompt
-             * @description The prompt that produced it: name@version#hash
-             */
-            prompt: string;
+            refused: boolean;
             /**
              * Reason
              * @description Why it abstained or refused, if it did
              */
             reason: string | null;
-            /**
-             * Refused
-             * @description True when a workspace rule or guardrail stopped the answer
-             */
-            refused: boolean;
+            /** Citations */
+            citations: components["schemas"]["CitationOut"][];
+            /** Grounding */
+            grounding: {
+                [key: string]: unknown;
+            } | null;
+            confidence: components["schemas"]["ConfidenceOut"];
+            /** Sources */
+            sources: components["schemas"]["app__api__answer__SourceOut"][];
             /**
              * Related
              * @description Closest sources, when abstaining
@@ -1550,21 +1905,39 @@ export interface components {
             related: {
                 [key: string]: unknown;
             }[];
-            /** Retrieval Trace */
-            retrieval_trace: {
+            /** Inferred Filters */
+            inferred_filters: components["schemas"]["MetadataFilter"][];
+            /** Guardrails */
+            guardrails: {
                 [key: string]: unknown;
-            } | null;
+            };
             /**
-             * Run Id
-             * @description The run record with its steps (GET /runs/{id})
+             * Prompt
+             * @description The prompt that produced it: name@version#hash
              */
-            run_id?: string | null;
-            /** Sources */
-            sources: components["schemas"]["app__api__answer__SourceOut"][];
+            prompt: string;
+            /** Model */
+            model: string;
             /** Usage */
             usage: {
                 [key: string]: unknown;
             };
+            /** Warnings */
+            warnings: string[];
+            /**
+             * Memory
+             * @description What the prompt carried: facts, summary, turns
+             */
+            memory: {
+                [key: string]: unknown;
+            };
+            /**
+             * Agent
+             * @description How an agent run went: route, plan, budget
+             */
+            agent?: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Verification
              * @description Claim-by-claim check (agent)
@@ -1572,17 +1945,20 @@ export interface components {
             verification?: {
                 [key: string]: unknown;
             } | null;
-            /** Warnings */
-            warnings: string[];
+            /**
+             * Run Id
+             * @description The run record with its steps (GET /runs/{id})
+             */
+            run_id?: string | null;
+            /** Retrieval Trace */
+            retrieval_trace: {
+                [key: string]: unknown;
+            } | null;
         };
         /** AnswerRequest */
         AnswerRequest: {
-            /**
-             * Abstain Below
-             * @description Say 'not found' below this confidence; default: the workspace's
-             */
-            abstain_below?: number | null;
-            agent?: components["schemas"]["AgentOptions"];
+            /** @description How to search. Default: hybrid, top 8, reranked when a reranker is configured */
+            retrieval?: components["schemas"]["RetrievalOptions"] | null;
             /**
              * Collection Ids
              * @description Answer from only these collections; default: all
@@ -1594,15 +1970,20 @@ export interface components {
              */
             filters?: components["schemas"]["MetadataFilter"][];
             /**
-             * History
-             * @description Earlier turns, oldest first, for a follow-up (conversations keep their own)
+             * Persona
+             * @description Who the assistant should be (role and tone). It never overrides the workspace's rules or the grounding and safety rules
              */
-            history?: components["schemas"]["Turn"][];
+            persona?: string | null;
             /**
-             * Injection
-             * @description Treatment of suspicious passages; can only tighten the policy
+             * Model
+             * @description One of the allowed models; default: the server's
              */
-            injection?: ("off" | "flag" | "drop") | null;
+            model?: string | null;
+            /**
+             * Temperature
+             * @default 0.1
+             */
+            temperature: number;
             /**
              * Max Tokens
              * @description Longest answer to generate
@@ -1610,19 +1991,25 @@ export interface components {
              */
             max_tokens: number;
             /**
+             * Prompt Version
+             * @description Pin a version of the answer prompt; default: the latest
+             */
+            prompt_version?: number | null;
+            /**
+             * Abstain Below
+             * @description Say 'not found' below this confidence; default: the workspace's
+             */
+            abstain_below?: number | null;
+            /**
              * Pii
              * @description Redact personal data; can only tighten the policy
              */
             pii?: ("off" | "context" | "all") | null;
             /**
-             * Prompt Version
-             * @description Pin a version of the answer prompt; default: the latest
+             * Injection
+             * @description Treatment of suspicious passages; can only tighten the policy
              */
-            prompt_version?: number | null;
-            /** Question */
-            question: string;
-            /** @description How to search. Default: hybrid, top 8, reranked when a reranker is configured */
-            retrieval?: components["schemas"]["RetrievalOptions"] | null;
+            injection?: ("off" | "flag" | "drop") | null;
             /**
              * Rewrite Follow Ups
              * @description Make a follow-up question stand alone before searching
@@ -1636,6 +2023,9 @@ export interface components {
              * @enum {string}
              */
             strategy: "simple" | "auto" | "agent";
+            agent?: components["schemas"]["AgentOptions"];
+            /** Question */
+            question: string;
             /**
              * Stream
              * @description Reply as server-sent events instead of one JSON body
@@ -1643,20 +2033,26 @@ export interface components {
              */
             stream: boolean;
             /**
-             * Temperature
-             * @default 0.1
+             * History
+             * @description Earlier turns, oldest first, for a follow-up (conversations keep their own)
              */
-            temperature: number;
+            history?: components["schemas"]["Turn"][];
         };
         /** AnswerSettings */
         AnswerSettings: {
-            agent?: components["schemas"]["AgentOptions"];
             /**
              * Enabled
              * @description Also generate answers (false: retrieval metrics only)
              * @default true
              */
             enabled: boolean;
+            /**
+             * Strategy
+             * @default simple
+             * @enum {string}
+             */
+            strategy: "simple" | "auto" | "agent";
+            agent?: components["schemas"]["AgentOptions"];
             /**
              * Judge
              * @description lexical: deterministic, free, blunt. llm: the configured model judges faithfulness and relevancy (it also wrote the answers: expect it to be lenient)
@@ -1665,68 +2061,190 @@ export interface components {
              */
             judge: "lexical" | "llm";
             /**
-             * Max Tokens
-             * @default 800
-             */
-            max_tokens: number;
-            /**
-             * Strategy
-             * @default simple
-             * @enum {string}
-             */
-            strategy: "simple" | "auto" | "agent";
-            /**
              * Temperature
              * @default 0
              */
             temperature: number;
+            /**
+             * Max Tokens
+             * @default 800
+             */
+            max_tokens: number;
+        };
+        /** AutomationBody */
+        AutomationBody: {
+            /** Name */
+            name: string;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Trigger */
+            trigger: components["schemas"]["ScheduleTrigger"] | components["schemas"]["NewDocumentTrigger"] | components["schemas"]["WebhookTrigger"];
+            /** Action */
+            action: components["schemas"]["RunAgentAction"] | components["schemas"]["PostSummaryAction"] | components["schemas"]["RefreshSourceAction"];
+        };
+        /** AutomationOptions */
+        AutomationOptions: {
+            /** Email Enabled */
+            email_enabled: boolean;
+            /** Min Interval S */
+            min_interval_s: number;
+        };
+        /** AutomationOut */
+        AutomationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Trigger */
+            trigger: {
+                [key: string]: unknown;
+            };
+            /**
+             * Action
+             * @description A webhook address is replaced by `url_hint`, its host
+             */
+            action: {
+                [key: string]: unknown;
+            };
+            /** Next Run At */
+            next_run_at: string | null;
+            /** Last Run At */
+            last_run_at: string | null;
+            /** Last Status */
+            last_status: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AutomationQueued */
+        AutomationQueued: {
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+        };
+        /** AutomationRunOut */
+        AutomationRunOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Trigger */
+            trigger: string;
+            /** Status */
+            status: string;
+            /** Detail */
+            detail: {
+                [key: string]: unknown;
+            };
+            /** Result */
+            result: {
+                [key: string]: unknown;
+            } | null;
+            /** Error */
+            error: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+        };
+        /** AutomationSaved */
+        AutomationSaved: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Trigger */
+            trigger: {
+                [key: string]: unknown;
+            };
+            /**
+             * Action
+             * @description A webhook address is replaced by `url_hint`, its host
+             */
+            action: {
+                [key: string]: unknown;
+            };
+            /** Next Run At */
+            next_run_at: string | null;
+            /** Last Run At */
+            last_run_at: string | null;
+            /** Last Status */
+            last_status: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Token
+             * @description The webhook secret, shown only when it is created or replaced
+             */
+            token?: string | null;
         };
         /** BlockOut */
         BlockOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
-            /** Chunk Ids */
-            chunk_ids: string[];
-            /**
-             * Collection Id
-             * Format: uuid
-             */
-            collection_id: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
             /**
              * Document Id
              * Format: uuid
              */
             document_id: string;
-            /** Heading Path */
-            heading_path: string[];
-            /** Label */
-            label: string;
-            /** Notes */
-            notes: string[];
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Title */
+            title: string;
             /** Page */
             page: number | null;
-            /** Passages */
-            passages: components["schemas"]["PassageOut"][];
+            /** Heading Path */
+            heading_path: string[];
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+            /** Chunk Ids */
+            chunk_ids: string[];
             /** Retrieved Chunk Ids */
             retrieved_chunk_ids: string[];
             /** Score */
             score: number;
-            /** Text */
-            text: string;
-            /** Title */
-            title: string;
             /** Tokens */
             tokens: number;
+            /** Notes */
+            notes: string[];
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
         };
         /** Body_upload_document_v1_workspaces__workspace_id__collections__collection_id__documents_post */
         Body_upload_document_v1_workspaces__workspace_id__collections__collection_id__documents_post: {
-            /**
-             * Attributes
-             * @description JSON object, e.g. {"year": 2024, "author": "Chen", "tags": ["rag"]}
-             */
-            attributes?: string | null;
             /**
              * File
              * @description PDF, DOCX, PPTX, HTML, Markdown, CSV or text
@@ -1734,6 +2252,11 @@ export interface components {
             file: string;
             /** Title */
             title?: string | null;
+            /**
+             * Attributes
+             * @description JSON object, e.g. {"year": 2024, "author": "Chen", "tags": ["rag"]}
+             */
+            attributes?: string | null;
         };
         /** ChatIn */
         ChatIn: {
@@ -1754,42 +2277,42 @@ export interface components {
         };
         /** ChunkOut */
         ChunkOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
-            /** Context */
-            context: string | null;
-            /** Heading Path */
-            heading_path: string[];
             /** Id */
             id: string | null;
+            /** Ordinal */
+            ordinal: number;
+            /** Kind */
+            kind: string;
+            /** Text */
+            text: string;
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+            /** Page */
+            page: number | null;
+            /** Token Count */
+            token_count: number;
+            /** Parent Id */
+            parent_id: string | null;
+            /** Heading Path */
+            heading_path: string[];
+            /** Context */
+            context: string | null;
+            /** Language */
+            language?: string | null;
             /**
              * Keywords
              * @default []
              */
             keywords: string[];
-            /** Kind */
-            kind: string;
-            /** Language */
-            language?: string | null;
-            /** Ordinal */
-            ordinal: number;
-            /** Page */
-            page: number | null;
-            /** Parent Id */
-            parent_id: string | null;
+            /** Summary */
+            summary?: string | null;
             /**
              * Questions
              * @default []
              */
             questions: string[];
-            /** Summary */
-            summary?: string | null;
-            /** Text */
-            text: string;
-            /** Token Count */
-            token_count: number;
         };
         /**
          * ChunkingConfig
@@ -1798,11 +2321,34 @@ export interface components {
          */
         ChunkingConfig: {
             /**
+             * Target Tokens
+             * @description Aimed-for chunk size
+             * @default 400
+             */
+            target_tokens: number;
+            /**
+             * Overlap Tokens
+             * @description Shared with the neighbour
+             * @default 50
+             */
+            overlap_tokens: number;
+            /**
+             * Max Tokens
+             * @description Hard ceiling per chunk
+             * @default 800
+             */
+            max_tokens: number;
+            /**
              * Breakpoint Percentile
              * @description Split where topic distance exceeds this
              * @default 90
              */
             breakpoint_percentile: number;
+            /**
+             * Parent Tokens
+             * @default 1200
+             */
+            parent_tokens: number;
             /**
              * Child Tokens
              * @default 200
@@ -1814,29 +2360,6 @@ export interface components {
              * @default 500
              */
             context_max_chunks: number;
-            /**
-             * Max Tokens
-             * @description Hard ceiling per chunk
-             * @default 800
-             */
-            max_tokens: number;
-            /**
-             * Overlap Tokens
-             * @description Shared with the neighbour
-             * @default 50
-             */
-            overlap_tokens: number;
-            /**
-             * Parent Tokens
-             * @default 1200
-             */
-            parent_tokens: number;
-            /**
-             * Target Tokens
-             * @description Aimed-for chunk size
-             * @default 400
-             */
-            target_tokens: number;
         };
         /**
          * ChunkingStrategy
@@ -1845,64 +2368,75 @@ export interface components {
         ChunkingStrategy: "fixed" | "recursive" | "semantic" | "parent_child" | "contextual";
         /** CitationOut */
         CitationOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
-            /** Chunk Ids */
-            chunk_ids: string[];
-            /**
-             * Collection Id
-             * Format: uuid
-             */
-            collection_id: string;
+            /** Label */
+            label: string;
             /**
              * Document Id
              * Format: uuid
              */
             document_id: string;
-            /** Heading Path */
-            heading_path: string[];
-            /** Label */
-            label: string;
-            /** Mentions */
-            mentions: number;
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Title */
+            title: string;
             /** Page */
             page: number | null;
+            /** Heading Path */
+            heading_path: string[];
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+            /** Chunk Ids */
+            chunk_ids: string[];
             /** Passages */
             passages: components["schemas"]["PassageOut"][];
+            /** Mentions */
+            mentions: number;
             /** Support */
             support: number | null;
             /** Supported */
             supported: boolean | null;
-            /** Title */
-            title: string;
+        };
+        /** ClonedTemplate */
+        ClonedTemplate: {
+            agent: components["schemas"]["AgentOut"];
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Documents */
+            documents: number;
         };
         /** CollectionCreate */
         CollectionCreate: {
-            /** @description Chunk sizes and strategy options. Fixed after creation. */
-            chunking_config?: components["schemas"]["ChunkingConfig"];
-            /** @default recursive */
-            chunking_strategy: components["schemas"]["ChunkingStrategy"];
-            /**
-             * Description
-             * @default
-             */
-            description: string;
-            /**
-             * Embed Model
-             * @description Defaults to the server's embedding model. Fixed after creation.
-             */
-            embed_model?: string | null;
-            /** @description Per-chunk enrichment (language, keywords, optional LLM summaries and hypothetical questions). */
-            enrichment?: components["schemas"]["EnrichmentConfig"];
-            /** @description Build a knowledge graph of entities and relations while ingesting (off by default). */
-            graph?: components["schemas"]["GraphConfig"];
             /**
              * Name
              * @example Product manuals
              */
             name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** @default recursive */
+            chunking_strategy: components["schemas"]["ChunkingStrategy"];
+            /** @description Chunk sizes and strategy options. Fixed after creation. */
+            chunking_config?: components["schemas"]["ChunkingConfig"];
+            /** @description Per-chunk enrichment (language, keywords, optional LLM summaries and hypothetical questions). */
+            enrichment?: components["schemas"]["EnrichmentConfig"];
+            /** @description Build a knowledge graph of entities and relations while ingesting (off by default). */
+            graph?: components["schemas"]["GraphConfig"];
+            /**
+             * Embed Model
+             * @description Defaults to the server's embedding model. Fixed after creation.
+             */
+            embed_model?: string | null;
         };
         /** CollectionList */
         CollectionList: {
@@ -1913,50 +2447,50 @@ export interface components {
         };
         /** CollectionOut */
         CollectionOut: {
-            chunking_config: components["schemas"]["ChunkingConfig"];
-            chunking_strategy: components["schemas"]["ChunkingStrategy"];
             /**
-             * Created At
-             * Format: date-time
+             * Id
+             * Format: uuid
              */
-            created_at: string;
+            id: string;
+            /**
+             * Workspace Id
+             * Format: uuid
+             */
+            workspace_id: string;
+            /** Name */
+            name: string;
             /** Description */
             description: string;
-            /** Document Count */
-            document_count: number;
-            /** Embed Model */
-            embed_model: string;
+            chunking_strategy: components["schemas"]["ChunkingStrategy"];
+            chunking_config: components["schemas"]["ChunkingConfig"];
             enrichment: components["schemas"]["EnrichmentConfig"];
             graph: components["schemas"]["GraphConfig"];
             /** Graph State */
             graph_state: {
                 [key: string]: unknown;
             };
+            /** Embed Model */
+            embed_model: string;
+            /** Document Count */
+            document_count: number;
             /**
-             * Id
-             * Format: uuid
+             * Created At
+             * Format: date-time
              */
-            id: string;
-            /** Name */
-            name: string;
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
-            /**
-             * Workspace Id
-             * Format: uuid
-             */
-            workspace_id: string;
         };
         /** CollectionReindex */
         CollectionReindex: {
-            chunking_config?: components["schemas"]["ChunkingConfig"] | null;
             chunking_strategy?: components["schemas"]["ChunkingStrategy"] | null;
+            chunking_config?: components["schemas"]["ChunkingConfig"] | null;
+            enrichment?: components["schemas"]["EnrichmentConfig"] | null;
             /** Embed Model */
             embed_model?: string | null;
-            enrichment?: components["schemas"]["EnrichmentConfig"] | null;
             /**
              * Reparse
              * @default false
@@ -1969,20 +2503,13 @@ export interface components {
          *     what is stored in the index, so changing them requires re-indexing (Phase 2.8).
          */
         CollectionUpdate: {
-            /** Description */
-            description?: string | null;
             /** Name */
             name?: string | null;
+            /** Description */
+            description?: string | null;
         };
         /** CommunityOut */
         CommunityOut: {
-            /**
-             * Built At
-             * Format: date-time
-             */
-            built_at: string;
-            /** Entity Ids */
-            entity_ids: string[];
             /**
              * Id
              * Format: uuid
@@ -1990,45 +2517,41 @@ export interface components {
             id: string;
             /** Level */
             level: number;
-            /** Size */
-            size: number;
-            /** Summary */
-            summary: string;
             /** Title */
             title: string;
+            /** Summary */
+            summary: string;
+            /** Size */
+            size: number;
+            /** Entity Ids */
+            entity_ids: string[];
+            /**
+             * Built At
+             * Format: date-time
+             */
+            built_at: string;
         };
         /** ConfidenceOut */
         ConfidenceOut: {
+            /** Score */
+            score: number;
             /**
              * Level
              * @description high, medium, low or none
              */
             level: string;
-            /** Reasons */
-            reasons: string[];
-            /** Score */
-            score: number;
             /** Signals */
             signals: {
                 [key: string]: number | null;
             };
+            /** Reasons */
+            reasons: string[];
         };
         /**
          * ContextOptions
          * @description Turn the best passages into the context an answer is written from (Phase 3.6).
          */
         ContextOptions: {
-            /**
-             * Dedupe
-             * @default true
-             */
-            dedupe: boolean;
-            /**
-             * Dedupe Threshold
-             * @description Word-shingle similarity
-             * @default 0.9
-             */
-            dedupe_threshold: number;
             /**
              * Enabled
              * @default false
@@ -2040,6 +2563,35 @@ export interface components {
              * @default 3000
              */
             max_tokens: number;
+            /**
+             * Pool
+             * @description Best passages considered
+             * @default 20
+             */
+            pool: number;
+            /**
+             * Parent Expansion
+             * @description Give a child chunk its whole parent section (parent-child collections)
+             * @default true
+             */
+            parent_expansion: boolean;
+            /**
+             * Neighbors
+             * @description Chunks added before and after each passage
+             * @default 0
+             */
+            neighbors: number;
+            /**
+             * Dedupe
+             * @default true
+             */
+            dedupe: boolean;
+            /**
+             * Dedupe Threshold
+             * @description Word-shingle similarity
+             * @default 0.9
+             */
+            dedupe_threshold: number;
             /**
              * Mmr
              * @description Prefer passages that add something new
@@ -2053,39 +2605,21 @@ export interface components {
              */
             mmr_lambda: number;
             /**
-             * Neighbors
-             * @description Chunks added before and after each passage
-             * @default 0
-             */
-            neighbors: number;
-            /**
              * Order
              * @description edges puts the best passages first and last (lost in the middle)
              * @default edges
              * @enum {string}
              */
             order: "edges" | "relevance" | "document";
-            /**
-             * Parent Expansion
-             * @description Give a child chunk its whole parent section (parent-child collections)
-             * @default true
-             */
-            parent_expansion: boolean;
-            /**
-             * Pool
-             * @description Best passages considered
-             * @default 20
-             */
-            pool: number;
         };
         /** ContextOut */
         ContextOut: {
             /** Blocks */
             blocks: components["schemas"]["BlockOut"][];
-            /** Budget */
-            budget: number;
             /** Tokens */
             tokens: number;
+            /** Budget */
+            budget: number;
         };
         /** ConversationCreate */
         ConversationCreate: {
@@ -2095,50 +2629,50 @@ export interface components {
         /** ConversationDetail */
         ConversationDetail: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Message Count */
-            message_count: number;
-            /** Messages */
-            messages: components["schemas"]["MessageOut"][];
-            /** Summarized Count */
-            summarized_count: number;
-            /**
-             * Summary
-             * @description The rolling summary of the oldest messages
-             */
-            summary: string;
             /** Title */
             title: string;
+            /** Message Count */
+            message_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
+            /**
+             * Summary
+             * @description The rolling summary of the oldest messages
+             */
+            summary: string;
+            /** Summarized Count */
+            summarized_count: number;
+            /** Messages */
+            messages: components["schemas"]["MessageOut"][];
         };
         /** ConversationOut */
         ConversationOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Message Count */
-            message_count: number;
             /** Title */
             title: string;
+            /** Message Count */
+            message_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -2159,45 +2693,45 @@ export interface components {
         };
         /** DocumentOut */
         DocumentOut: {
-            /** Attributes */
-            attributes: {
-                [key: string]: unknown;
-            };
-            /**
-             * Collection Id
-             * Format: uuid
-             */
-            collection_id: string;
-            /** Content Hash */
-            content_hash: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Filename */
-            filename: string | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            job?: components["schemas"]["JobBrief"] | null;
-            /** Kind */
-            kind: string | null;
-            /** Metadata */
-            metadata: {
-                [key: string]: unknown;
-            };
-            /** Size Bytes */
-            size_bytes: number;
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Title */
+            title: string;
             /** Source Type */
             source_type: string;
             /** Source Uri */
             source_uri: string | null;
+            /** Filename */
+            filename: string | null;
+            /** Kind */
+            kind: string | null;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Content Hash */
+            content_hash: string;
             status: components["schemas"]["DocumentStatus"];
-            /** Title */
-            title: string;
+            /** Metadata */
+            metadata: {
+                [key: string]: unknown;
+            };
+            /** Attributes */
+            attributes: {
+                [key: string]: unknown;
+            };
+            job?: components["schemas"]["JobBrief"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -2209,12 +2743,12 @@ export interface components {
          * @description Fields to change; omitted ones are kept. `attributes` replaces the whole map.
          */
         DocumentPatch: {
+            /** Title */
+            title?: string | null;
             /** Attributes */
             attributes?: {
                 [key: string]: unknown;
             } | null;
-            /** Title */
-            title?: string | null;
         };
         /** DocumentReindex */
         DocumentReindex: {
@@ -2230,20 +2764,13 @@ export interface components {
          * @enum {string}
          */
         DocumentStatus: "pending" | "processing" | "ready" | "failed";
+        /** EnabledUpdate */
+        EnabledUpdate: {
+            /** Enabled */
+            enabled: boolean;
+        };
         /** EnrichmentConfig */
         EnrichmentConfig: {
-            /**
-             * Concurrency
-             * @description Parallel LLM calls
-             * @default 4
-             */
-            concurrency: number;
-            /**
-             * Keywords
-             * @description Extract keywords (offline)
-             * @default true
-             */
-            keywords: boolean;
             /**
              * Language
              * @description Detect each chunk's language (offline)
@@ -2251,21 +2778,22 @@ export interface components {
              */
             language: boolean;
             /**
-             * Max Chunks
-             * @description Cost cap: LLM calls per document
-             * @default 500
+             * Keywords
+             * @description Extract keywords (offline)
+             * @default true
              */
-            max_chunks: number;
+            keywords: boolean;
             /**
              * Max Keywords
              * @default 8
              */
             max_keywords: number;
             /**
-             * Max Questions
-             * @default 3
+             * Summaries
+             * @description LLM one-sentence summary per chunk
+             * @default false
              */
-            max_questions: number;
+            summaries: boolean;
             /**
              * Questions
              * @description LLM hypothetical questions each chunk answers; indexed for question-to-chunk matching
@@ -2273,64 +2801,78 @@ export interface components {
              */
             questions: boolean;
             /**
-             * Summaries
-             * @description LLM one-sentence summary per chunk
-             * @default false
+             * Max Questions
+             * @default 3
              */
-            summaries: boolean;
+            max_questions: number;
+            /**
+             * Max Chunks
+             * @description Cost cap: LLM calls per document
+             * @default 500
+             */
+            max_chunks: number;
+            /**
+             * Concurrency
+             * @description Parallel LLM calls
+             * @default 4
+             */
+            concurrency: number;
         };
         /** EntityDetail */
         EntityDetail: {
-            /** Aliases */
-            aliases: string[];
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Mention Count */
-            mention_count: number;
-            /** Mentions */
-            mentions: components["schemas"]["MentionOut"][];
             /** Name */
             name: string;
-            /** Relations */
-            relations: components["schemas"]["RelationOut"][];
             /** Type */
             type: string;
+            /** Aliases */
+            aliases: string[];
+            /** Description */
+            description: string;
+            /** Mention Count */
+            mention_count: number;
+            /** Relations */
+            relations: components["schemas"]["RelationOut"][];
+            /** Mentions */
+            mentions: components["schemas"]["MentionOut"][];
         };
         /** EntityOut */
         EntityOut: {
-            /** Aliases */
-            aliases: string[];
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Mention Count */
-            mention_count: number;
             /** Name */
             name: string;
             /** Type */
             type: string;
+            /** Aliases */
+            aliases: string[];
+            /** Description */
+            description: string;
+            /** Mention Count */
+            mention_count: number;
         };
         /** EvalConfig */
         EvalConfig: {
-            answer?: components["schemas"]["AnswerSettings"];
-            /** @description Only for runs that build their own collection */
-            chunking?: components["schemas"]["ChunkingConfig"] | null;
-            /** @description Only for runs that build their own collection */
-            chunking_strategy?: components["schemas"]["ChunkingStrategy"] | null;
+            /** Name */
+            name: string;
             /**
              * Description
              * @default
              */
             description: string;
+            /** @description Only for runs that build their own collection */
+            chunking_strategy?: components["schemas"]["ChunkingStrategy"] | null;
+            /** @description Only for runs that build their own collection */
+            chunking?: components["schemas"]["ChunkingConfig"] | null;
+            retrieval?: components["schemas"]["RetrievalOptions"];
+            answer?: components["schemas"]["AnswerSettings"];
             /**
              * Ks
              * @default [
@@ -2341,29 +2883,26 @@ export interface components {
              *     ]
              */
             ks: number[];
-            /** Name */
-            name: string;
-            retrieval?: components["schemas"]["RetrievalOptions"];
         };
         /** Exchange */
         Exchange: {
-            answer: components["schemas"]["AnswerOut"];
             /**
              * Conversation Id
              * Format: uuid
              */
             conversation_id: string;
             /**
+             * User Message Id
+             * Format: uuid
+             */
+            user_message_id: string;
+            /**
              * Message Id
              * Format: uuid
              * @description The assistant's message
              */
             message_id: string;
-            /**
-             * User Message Id
-             * Format: uuid
-             */
-            user_message_id: string;
+            answer: components["schemas"]["AnswerOut"];
         };
         /** FactCreate */
         FactCreate: {
@@ -2376,21 +2915,21 @@ export interface components {
         /** FactOut */
         FactOut: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Created By */
-            created_by: string | null;
-            /** Enabled */
-            enabled: boolean;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
             /** Text */
             text: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -2399,10 +2938,10 @@ export interface components {
         };
         /** FactUpdate */
         FactUpdate: {
-            /** Enabled */
-            enabled?: boolean | null;
             /** Text */
             text?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
         };
         /** Feedback */
         Feedback: {
@@ -2415,65 +2954,65 @@ export interface components {
         };
         /** FeedbackOut */
         FeedbackOut: {
-            /** Abstained */
-            abstained: boolean;
-            /** Answer */
-            answer: string;
-            /** Cited Documents */
-            cited_documents: string[];
-            /**
-             * Conversation Id
-             * Format: uuid
-             */
-            conversation_id: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
             /**
              * Message Id
              * Format: uuid
              */
             message_id: string;
             /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Cited Documents */
+            cited_documents: string[];
+            /** Abstained */
+            abstained: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
              * Promoted To
              * @description Golden sets that already hold it
              */
             promoted_to: string[];
-            /** Question */
-            question: string;
         };
         /** FieldOut */
         FieldOut: {
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /** Ops */
+            ops: string[];
+            /** Description */
+            description: string;
+            /**
+             * Values
+             * @description Distinct values seen, if any
+             */
+            values?: unknown[];
             /**
              * Complete
              * @description True when `values` is every value there is
              * @default false
              */
             complete: boolean;
-            /** Description */
-            description: string;
+            /** Minimum */
+            minimum?: number | null;
+            /** Maximum */
+            maximum?: number | null;
             /**
              * Documents
              * @description Documents that have this attribute
              */
             documents?: number | null;
-            /** Maximum */
-            maximum?: number | null;
-            /** Minimum */
-            minimum?: number | null;
-            /** Name */
-            name: string;
-            /** Ops */
-            ops: string[];
-            /** Type */
-            type: string;
-            /**
-             * Values
-             * @description Distinct values seen, if any
-             */
-            values?: unknown[];
         };
         /**
          * FusionOptions
@@ -2481,16 +3020,11 @@ export interface components {
          */
         FusionOptions: {
             /**
-             * Dense Weight
-             * @default 1
+             * Method
+             * @default rrf
+             * @enum {string}
              */
-            dense_weight: number;
-            /**
-             * Graph Weight
-             * @description Weight of the knowledge-graph ranking
-             * @default 1
-             */
-            graph_weight: number;
+            method: "rrf" | "weighted";
             /**
              * K
              * @description RRF damping constant
@@ -2498,25 +3032,46 @@ export interface components {
              */
             k: number;
             /**
-             * Method
-             * @default rrf
-             * @enum {string}
-             */
-            method: "rrf" | "weighted";
-            /**
-             * Sparse Weight
+             * Graph Weight
+             * @description Weight of the knowledge-graph ranking
              * @default 1
              */
-            sparse_weight: number;
+            graph_weight: number;
             /**
              * Variant Weight
              * @description Weight of the extra searches from query transforms
              * @default 1
              */
             variant_weight: number;
+            /**
+             * Dense Weight
+             * @default 1
+             */
+            dense_weight: number;
+            /**
+             * Sparse Weight
+             * @default 1
+             */
+            sparse_weight: number;
         };
         /** GithubSourceConfig */
         GithubSourceConfig: {
+            /**
+             * Repo
+             * @description owner/name or a github.com URL
+             * @example fastapi/fastapi
+             */
+            repo: string;
+            /**
+             * Ref
+             * @description Branch or tag (default: the default branch)
+             */
+            ref?: string | null;
+            /**
+             * Paths
+             * @description Only these folders
+             */
+            paths?: string[];
             /** Extensions */
             extensions?: string[] | null;
             /**
@@ -2526,62 +3081,35 @@ export interface components {
              */
             include_code: boolean;
             /**
-             * Max File Kb
-             * @default 512
-             */
-            max_file_kb: number;
-            /**
              * Max Files
              * @default 200
              */
             max_files: number;
             /**
-             * Paths
-             * @description Only these folders
+             * Max File Kb
+             * @default 512
              */
-            paths?: string[];
+            max_file_kb: number;
             /**
              * Prune
              * @description Remove documents whose file was deleted
              * @default true
              */
             prune: boolean;
-            /**
-             * Ref
-             * @description Branch or tag (default: the default branch)
-             */
-            ref?: string | null;
-            /**
-             * Repo
-             * @description owner/name or a github.com URL
-             * @example fastapi/fastapi
-             */
-            repo: string;
         };
         /** GithubSourceCreate */
         GithubSourceCreate: {
-            config: components["schemas"]["GithubSourceConfig"];
-            /** Name */
-            name?: string | null;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             type: "github";
+            /** Name */
+            name?: string | null;
+            config: components["schemas"]["GithubSourceConfig"];
         };
         /** GraphConfig */
         GraphConfig: {
-            /**
-             * Communities
-             * @description Cluster entities and summarise the clusters
-             * @default true
-             */
-            communities: boolean;
-            /**
-             * Concurrency
-             * @default 4
-             */
-            concurrency: number;
             /**
              * Enabled
              * @description Extract entities and relations while ingesting
@@ -2607,6 +3135,17 @@ export interface components {
              */
             max_entities_per_chunk: number;
             /**
+             * Concurrency
+             * @default 4
+             */
+            concurrency: number;
+            /**
+             * Communities
+             * @description Cluster entities and summarise the clusters
+             * @default true
+             */
+            communities: boolean;
+            /**
              * Min Community Size
              * @default 3
              */
@@ -2630,16 +3169,16 @@ export interface components {
              * Format: uuid
              */
             document_id: string;
-            /** Excerpt */
-            excerpt: string;
-            /** Page */
-            page: number | null;
-            /** Reasons */
-            reasons: string[];
-            /** Score */
-            score: number;
             /** Title */
             title: string;
+            /** Page */
+            page: number | null;
+            /** Score */
+            score: number;
+            /** Reasons */
+            reasons: string[];
+            /** Excerpt */
+            excerpt: string;
         };
         /**
          * GraphOptions
@@ -2652,40 +3191,48 @@ export interface components {
              */
             enabled: boolean;
             /**
-             * Hops
-             * @description How far to walk from the matched entities
-             * @default 1
-             */
-            hops: number;
-            /**
              * Mode
              * @description local: around the entities the question names. global: from community summaries. dual: both, with keywords split into specific and general (LightRAG style)
              * @default dual
              * @enum {string}
              */
             mode: "local" | "global" | "dual";
+            /**
+             * Hops
+             * @description How far to walk from the matched entities
+             * @default 1
+             */
+            hops: number;
         };
         /** GraphSearchOut */
         GraphSearchOut: {
             /** Chunks */
             chunks: components["schemas"]["GraphHitOut"][];
-            /** Communities */
-            communities: {
-                [key: string]: unknown;
-            }[];
             /** Entities */
             entities: {
                 [key: string]: unknown;
             }[];
-            /** Notes */
-            notes: string[];
             /** Relations */
             relations: {
                 [key: string]: unknown;
             }[];
+            /** Communities */
+            communities: {
+                [key: string]: unknown;
+            }[];
+            /** Notes */
+            notes: string[];
         };
         /** GraphSearchRequest */
         GraphSearchRequest: {
+            /** Query */
+            query: string;
+            /**
+             * Mode
+             * @default dual
+             * @enum {string}
+             */
+            mode: "local" | "global" | "dual";
             /**
              * Hops
              * @default 1
@@ -2696,28 +3243,20 @@ export interface components {
              * @default 10
              */
             limit: number;
-            /**
-             * Mode
-             * @default dual
-             * @enum {string}
-             */
-            mode: "local" | "global" | "dual";
-            /** Query */
-            query: string;
         };
         /** GraphSummary */
         GraphSummary: {
-            /** Communities */
-            communities: number;
             config: components["schemas"]["GraphConfig"];
-            /** Entities */
-            entities: number;
-            /** Relations */
-            relations: number;
             /** State */
             state: {
                 [key: string]: unknown;
             };
+            /** Entities */
+            entities: number;
+            /** Relations */
+            relations: number;
+            /** Communities */
+            communities: number;
             /** Top Entities */
             top_entities: components["schemas"]["EntityOut"][];
         };
@@ -2728,69 +3267,69 @@ export interface components {
         };
         /** HeadingOut */
         HeadingOut: {
-            /** Char Start */
-            char_start: number;
             /** Level */
             level: number;
-            /** Page */
-            page: number | null;
             /** Text */
             text: string;
+            /** Char Start */
+            char_start: number;
+            /** Page */
+            page: number | null;
         };
         /** HitOut */
         HitOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
             /**
              * Chunk Id
              * Format: uuid
              */
             chunk_id: string;
             /**
-             * Collection Id
-             * Format: uuid
-             */
-            collection_id: string;
-            /**
              * Document Id
              * Format: uuid
              */
             document_id: string;
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            /** Rank */
+            rank: number;
+            /** Ordinal */
+            ordinal: number;
+            /** Score */
+            score: number;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /** Page */
+            page: number | null;
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
             /** Heading Path */
             heading_path: string[];
+            /** Parent Id */
+            parent_id: string | null;
             /** Language */
             language: string | null;
+            /** Source Uri */
+            source_uri: string | null;
             /**
              * Matched
              * @enum {string}
              */
             matched: "chunk" | "question";
-            /** Ordinal */
-            ordinal: number;
-            /** Page */
-            page: number | null;
-            /** Parent Id */
-            parent_id: string | null;
             /** Question */
             question: string | null;
-            /** Rank */
-            rank: number;
-            /** Reasons */
-            reasons: string[];
-            /** Score */
-            score: number;
             /** Scores */
             scores: {
                 [key: string]: number;
             };
-            /** Source Uri */
-            source_uri: string | null;
-            /** Text */
-            text: string;
-            /** Title */
-            title: string;
+            /** Reasons */
+            reasons: string[];
         };
         /** Import */
         Import: {
@@ -2805,44 +3344,54 @@ export interface components {
         };
         /** IndexStatus */
         IndexStatus: {
-            /** Active Jobs */
-            active_jobs: number;
+            strategy: components["schemas"]["ChunkingStrategy"];
+            /** Embed Model */
+            embed_model: string;
             /** Documents */
             documents: {
                 [key: string]: number;
             };
-            /** Embed Model */
-            embed_model: string;
-            /** Expected Points */
-            expected_points: number;
-            /** In Sync */
-            in_sync: boolean;
+            /** Active Jobs */
+            active_jobs: number;
             /** Searchable Chunks */
             searchable_chunks: number;
-            strategy: components["schemas"]["ChunkingStrategy"];
+            /** Expected Points */
+            expected_points: number;
             /** Vector Points */
             vector_points: number;
+            /** In Sync */
+            in_sync: boolean;
         };
         /** ItemIn */
         ItemIn: {
+            /** Id */
+            id: string;
+            /** Question */
+            question: string;
+            /** Evidence */
+            evidence?: {
+                [key: string]: unknown;
+            }[];
             /**
              * Answerable
              * @default true
              */
             answerable: boolean;
-            /** Evidence */
-            evidence?: {
-                [key: string]: unknown;
-            }[];
-            /** Id */
-            id: string;
-            /** Question */
-            question: string;
             /**
              * Reference
              * @default
              */
             reference: string;
+            /**
+             * Tag
+             * @default
+             */
+            tag: string;
+            /**
+             * Source
+             * @default hand
+             */
+            source: string;
             /**
              * Reviewed
              * @default true
@@ -2853,78 +3402,68 @@ export interface components {
              * @default false
              */
             smoke: boolean;
-            /**
-             * Source
-             * @default hand
-             */
-            source: string;
-            /**
-             * Tag
-             * @default
-             */
-            tag: string;
         };
         /** ItemOut */
         ItemOut: {
-            /** Answerable */
-            answerable: boolean;
-            /** Evidence */
-            evidence: {
-                [key: string]: string;
-            }[];
             /**
              * Id
              * @description The question's id inside the set
              */
             id: string;
-            /** Message Id */
-            message_id: string | null;
             /** Question */
             question: string;
+            /** Evidence */
+            evidence: {
+                [key: string]: string;
+            }[];
+            /** Answerable */
+            answerable: boolean;
             /** Reference */
             reference: string;
+            /** Tag */
+            tag: string;
+            /** Source */
+            source: string;
             /** Reviewed */
             reviewed: boolean;
             /** Smoke */
             smoke: boolean;
-            /** Source */
-            source: string;
-            /** Tag */
-            tag: string;
+            /** Message Id */
+            message_id: string | null;
         };
         /** ItemPatch */
         ItemPatch: {
-            /** Answerable */
-            answerable?: boolean | null;
+            /** Question */
+            question?: string | null;
             /** Evidence */
             evidence?: {
                 [key: string]: unknown;
             }[] | null;
-            /** Question */
-            question?: string | null;
+            /** Answerable */
+            answerable?: boolean | null;
             /** Reference */
             reference?: string | null;
+            /** Tag */
+            tag?: string | null;
             /** Reviewed */
             reviewed?: boolean | null;
             /** Smoke */
             smoke?: boolean | null;
-            /** Tag */
-            tag?: string | null;
         };
         /** JobBrief */
         JobBrief: {
-            /** Attempts */
-            attempts: number;
-            /** Error */
-            error: string | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            state: components["schemas"]["JobState"];
             /** Progress */
             progress: number;
-            state: components["schemas"]["JobState"];
+            /** Attempts */
+            attempts: number;
+            /** Error */
+            error: string | null;
         };
         /** JobList */
         JobList: {
@@ -2935,13 +3474,11 @@ export interface components {
         };
         /** JobOut */
         JobOut: {
-            /** Attempts */
-            attempts: number;
             /**
-             * Created At
-             * Format: date-time
+             * Id
+             * Format: uuid
              */
-            created_at: string;
+            id: string;
             /**
              * Document Id
              * Format: uuid
@@ -2949,20 +3486,22 @@ export interface components {
             document_id: string;
             /** Document Title */
             document_title: string;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
+            state: components["schemas"]["JobState"];
             /** Progress */
             progress: number;
+            /** Attempts */
+            attempts: number;
+            /** Error */
+            error: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /** Started At */
             started_at: string | null;
-            state: components["schemas"]["JobState"];
+            /** Finished At */
+            finished_at: string | null;
         };
         /**
          * JobState
@@ -2988,48 +3527,48 @@ export interface components {
              * Format: uuid
              */
             document_id: string;
-            /** Excerpt */
-            excerpt: string;
-            /** Page */
-            page: number | null;
             /** Title */
             title: string;
+            /** Page */
+            page: number | null;
+            /** Excerpt */
+            excerpt: string;
         };
         /** MessageOut */
         MessageOut: {
-            /** Citations */
-            citations: {
-                [key: string]: unknown;
-            }[];
-            /** Content */
-            content: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Feedback */
-            feedback: number | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Role */
+            role: string;
+            /** Content */
+            content: string;
+            /** Citations */
+            citations: {
+                [key: string]: unknown;
+            }[];
             /** Metadata */
             metadata: {
                 [key: string]: unknown;
             } | null;
+            /** Usage */
+            usage: {
+                [key: string]: unknown;
+            } | null;
+            /** Feedback */
+            feedback: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Retrieval Trace
              * @description Only with include_trace=true: it is large
              */
             retrieval_trace?: {
-                [key: string]: unknown;
-            } | null;
-            /** Role */
-            role: string;
-            /** Usage */
-            usage: {
                 [key: string]: unknown;
             } | null;
         };
@@ -3049,55 +3588,99 @@ export interface components {
             /** Value */
             value: boolean | number | string | (boolean | number | string)[];
         };
+        /** NewDocumentTrigger */
+        NewDocumentTrigger: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "new_document";
+            /**
+             * Collection Id
+             * @description Default: any collection
+             */
+            collection_id?: string | null;
+        };
         /** PageOut */
         PageOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
             /** Page */
             page: number;
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
         };
         /** ParsedOut */
         ParsedOut: {
+            /** Title */
+            title: string | null;
+            /** Text */
+            text: string | null;
             /** Characters */
             characters: number;
+            /** Pages */
+            pages: components["schemas"]["PageOut"][];
             /** Headings */
             headings: components["schemas"]["HeadingOut"][];
             /** Metadata */
             metadata: {
                 [key: string]: unknown;
             };
-            /** Pages */
-            pages: components["schemas"]["PageOut"][];
-            /** Text */
-            text: string | null;
-            /** Title */
-            title: string | null;
             /** Warnings */
             warnings: string[];
         };
         /** PassageOut */
         PassageOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
             /**
              * Chunk Id
              * Format: uuid
              */
             chunk_id: string;
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+        };
+        /** PostSummaryAction */
+        PostSummaryAction: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "post_summary";
+            /**
+             * Agent Id
+             * Format: uuid
+             */
+            agent_id: string;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "slack" | "webhook" | "email";
+            /**
+             * Url
+             * @description Slack or webhook address
+             */
+            url?: string | null;
+            /**
+             * To
+             * @description Email: a member of the workspace
+             */
+            to?: string | null;
         };
         /** PreviewOut */
         PreviewOut: {
+            stats: components["schemas"]["PreviewStats"];
             /** Items */
             items: components["schemas"]["ChunkOut"][];
-            stats: components["schemas"]["PreviewStats"];
         };
         /** PreviewRequest */
         PreviewRequest: {
-            config?: components["schemas"]["ChunkingConfig"];
+            /** Text */
+            text: string;
             /**
              * Format
              * @default markdown
@@ -3106,30 +3689,34 @@ export interface components {
             format: "text" | "markdown";
             /** @default recursive */
             strategy: components["schemas"]["ChunkingStrategy"];
-            /** Text */
-            text: string;
+            config?: components["schemas"]["ChunkingConfig"];
         };
         /** PreviewStats */
         PreviewStats: {
-            /** Avg Tokens */
-            avg_tokens: number;
-            /** Characters */
-            characters: number;
+            strategy: components["schemas"]["ChunkingStrategy"];
             /** Chunks */
             chunks: number;
-            /** Max Tokens */
-            max_tokens: number;
             /** Parents */
             parents: number;
-            strategy: components["schemas"]["ChunkingStrategy"];
+            /** Avg Tokens */
+            avg_tokens: number;
+            /** Max Tokens */
+            max_tokens: number;
+            /** Characters */
+            characters: number;
         };
         /** Promote */
         Promote: {
             /**
-             * Answerable
-             * @default true
+             * Message Id
+             * Format: uuid
              */
-            answerable: boolean;
+            message_id: string;
+            /**
+             * Id
+             * @description The question's id; default fb-<start of message id>
+             */
+            id?: string | null;
             /**
              * Evidence
              * @description Where the right answer is: [{document, contains}]. Needed unless the question is unanswerable
@@ -3138,15 +3725,10 @@ export interface components {
                 [key: string]: unknown;
             }[];
             /**
-             * Id
-             * @description The question's id; default fb-<start of message id>
+             * Answerable
+             * @default true
              */
-            id?: string | null;
-            /**
-             * Message Id
-             * Format: uuid
-             */
-            message_id: string;
+            answerable: boolean;
             /**
              * Reference
              * @description What the answer should have said
@@ -3161,29 +3743,36 @@ export interface components {
         };
         /** PromptOut */
         PromptOut: {
-            /** Description */
-            description: string;
             /** Name */
             name: string;
-            /** Ref */
-            ref: string;
-            /** Sha */
-            sha: string;
-            /** Text */
-            text: string;
-            /** Variables */
-            variables: string[];
             /** Version */
             version: number;
+            /** Description */
+            description: string;
+            /** Variables */
+            variables: string[];
+            /** Sha */
+            sha: string;
+            /** Ref */
+            ref: string;
+            /** Text */
+            text: string;
+        };
+        /** RefreshSourceAction */
+        RefreshSourceAction: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "refresh_source";
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
         };
         /** RegisterIn */
         RegisterIn: {
-            /**
-             * Display Name
-             * @default
-             * @example Ada Lovelace
-             */
-            display_name: string;
             /**
              * Email
              * @example ada@example.com
@@ -3194,24 +3783,26 @@ export interface components {
              * @example correct-horse-9
              */
             password: string;
+            /**
+             * Display Name
+             * @default
+             * @example Ada Lovelace
+             */
+            display_name: string;
         };
         /** ReindexOut */
         ReindexOut: {
-            collection: components["schemas"]["CollectionOut"];
             /** Queued */
             queued: number;
+            collection: components["schemas"]["CollectionOut"];
         };
         /** RelationOut */
         RelationOut: {
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Predicate */
-            predicate: string;
             /** Source */
             source: string;
             /**
@@ -3219,6 +3810,8 @@ export interface components {
              * Format: uuid
              */
             source_id: string;
+            /** Predicate */
+            predicate: string;
             /** Target */
             target: string;
             /**
@@ -3226,6 +3819,8 @@ export interface components {
              * Format: uuid
              */
             target_id: string;
+            /** Description */
+            description: string;
             /** Weight */
             weight: number;
         };
@@ -3235,36 +3830,19 @@ export interface components {
          */
         RerankOptions: {
             /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
              * Candidates
              * @description How many fused candidates the reranker reads
              * @default 50
              */
             candidates: number;
-            /**
-             * Enabled
-             * @default false
-             */
-            enabled: boolean;
         };
         /** ResearchOptions */
         ResearchOptions: {
-            /**
-             * Concurrency
-             * @description Sub-questions searched at once
-             * @default 3
-             */
-            concurrency: number;
-            /**
-             * Corrective
-             * @description Search again, differently, when a sub-question finds little
-             * @default true
-             */
-            corrective: boolean;
-            /**
-             * Max Llm Calls
-             * @default 60
-             */
-            max_llm_calls: number;
             /**
              * Max Subquestions
              * @description Most sections in the report
@@ -3272,34 +3850,51 @@ export interface components {
              */
             max_subquestions: number;
             /**
-             * Timeout S
-             * @default 300
+             * Concurrency
+             * @description Sub-questions searched at once
+             * @default 3
              */
-            timeout_s: number;
-            /**
-             * Tools
-             * @description Tools the run may use; default: all permitted
-             */
-            tools?: string[] | null;
+            concurrency: number;
             /**
              * Top K
              * @description Passages taken per search
              * @default 5
              */
             top_k: number;
+            /**
+             * Timeout S
+             * @default 300
+             */
+            timeout_s: number;
+            /**
+             * Max Llm Calls
+             * @default 60
+             */
+            max_llm_calls: number;
+            /**
+             * Corrective
+             * @description Search again, differently, when a sub-question finds little
+             * @default true
+             */
+            corrective: boolean;
+            /**
+             * Tools
+             * @description Tools the run may use; default: all permitted
+             */
+            tools?: string[] | null;
         };
         /** ResearchRequest */
         ResearchRequest: {
-            /** Abstain Below */
-            abstain_below?: number | null;
             /** Collection Ids */
             collection_ids?: string[] | null;
             /** Filters */
             filters?: components["schemas"]["MetadataFilter"][];
-            /** Injection */
-            injection?: ("off" | "flag" | "drop") | null;
             /** Pii */
             pii?: ("off" | "context" | "all") | null;
+            /** Injection */
+            injection?: ("off" | "flag" | "drop") | null;
+            /** Abstain Below */
+            abstain_below?: number | null;
             /** Question */
             question: string;
             research?: components["schemas"]["ResearchOptions"];
@@ -3307,52 +3902,52 @@ export interface components {
         /** RetrievalBrief */
         RetrievalBrief: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Hit Count */
-            hit_count: number;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Mode */
-            mode: string;
-            /** Query */
-            query: string;
-            /** Took Ms */
-            took_ms: number;
             /** User Id */
             user_id: string | null;
+            /** Query */
+            query: string;
+            /** Mode */
+            mode: string;
+            /** Hit Count */
+            hit_count: number;
+            /** Took Ms */
+            took_ms: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** RetrievalDetail */
         RetrievalDetail: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Hit Count */
-            hit_count: number;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Mode */
-            mode: string;
+            /** User Id */
+            user_id: string | null;
             /** Query */
             query: string;
+            /** Mode */
+            mode: string;
+            /** Hit Count */
+            hit_count: number;
+            /** Took Ms */
+            took_ms: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /** Record */
             record: {
                 [key: string]: unknown;
             };
-            /** Took Ms */
-            took_ms: number;
-            /** User Id */
-            user_id: string | null;
         };
         /** RetrievalList */
         RetrievalList: {
@@ -3363,14 +3958,6 @@ export interface components {
         };
         /** RetrievalOptions */
         RetrievalOptions: {
-            context?: components["schemas"]["ContextOptions"];
-            fusion?: components["schemas"]["FusionOptions"];
-            graph?: components["schemas"]["GraphOptions"];
-            /**
-             * Min Score
-             * @description Dense mode only: drop passages less similar than this
-             */
-            min_score?: number | null;
             /**
              * Mode
              * @default hybrid
@@ -3378,25 +3965,48 @@ export interface components {
              */
             mode: "dense" | "sparse" | "hybrid";
             /**
+             * Top K
+             * @default 10
+             */
+            top_k: number;
+            /**
              * Pool
              * @description Candidates taken from each channel
              * @default 50
              */
             pool: number;
-            rerank?: components["schemas"]["RerankOptions"];
-            self_query?: components["schemas"]["SelfQueryOptions"];
             /**
-             * Top K
-             * @default 10
+             * Min Score
+             * @description Dense mode only: drop passages less similar than this
              */
-            top_k: number;
+            min_score?: number | null;
+            fusion?: components["schemas"]["FusionOptions"];
+            graph?: components["schemas"]["GraphOptions"];
+            rerank?: components["schemas"]["RerankOptions"];
             transforms?: components["schemas"]["TransformOptions"];
+            self_query?: components["schemas"]["SelfQueryOptions"];
+            context?: components["schemas"]["ContextOptions"];
         };
         /**
          * Role
          * @enum {string}
          */
         Role: "owner" | "admin" | "member" | "viewer";
+        /** RunAgentAction */
+        RunAgentAction: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "run_agent";
+            /**
+             * Agent Id
+             * Format: uuid
+             */
+            agent_id: string;
+            /** Prompt */
+            prompt: string;
+        };
         /** RunList */
         RunList: {
             /** Items */
@@ -3406,30 +4016,53 @@ export interface components {
         };
         /** RunStart */
         RunStart: {
-            /** Collection Ids */
-            collection_ids?: string[] | null;
-            /** @description What to evaluate; default: hybrid search, reranked if available */
-            config?: components["schemas"]["EvalConfig"] | null;
-            /**
-             * Reviewed Only
-             * @description Skip questions nobody has reviewed
-             * @default false
-             */
-            reviewed_only: boolean;
             /**
              * Set Id
              * Format: uuid
              */
             set_id: string;
+            /** @description What to evaluate; default: hybrid search, reranked if available */
+            config?: components["schemas"]["EvalConfig"] | null;
+            /** Collection Ids */
+            collection_ids?: string[] | null;
             /**
              * Smoke
              * @description Only the questions marked smoke
              * @default false
              */
             smoke: boolean;
+            /**
+             * Reviewed Only
+             * @description Skip questions nobody has reviewed
+             * @default false
+             */
+            reviewed_only: boolean;
+        };
+        /** ScheduleTrigger */
+        ScheduleTrigger: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "schedule";
+            /**
+             * Cron
+             * @example 0 8 * * 1-5
+             */
+            cron: string;
+            /**
+             * Timezone
+             * @default UTC
+             */
+            timezone: string;
         };
         /** SearchIn */
         SearchIn: {
+            /**
+             * Query
+             * @example how do I search by meaning?
+             */
+            query: string;
             /**
              * Documents
              * @example [
@@ -3444,60 +4077,32 @@ export interface components {
              * @default 3
              */
             limit: number;
-            /**
-             * Query
-             * @example how do I search by meaning?
-             */
-            query: string;
         };
         /** SearchOut */
         SearchOut: {
-            context?: components["schemas"]["ContextOut"] | null;
+            /** Query */
+            query: string;
+            /** Mode */
+            mode: string;
             /** Hits */
             hits: components["schemas"]["HitOut"][];
+            trace: components["schemas"]["TraceOut"];
+            /** Warnings */
+            warnings: string[];
+            context?: components["schemas"]["ContextOut"] | null;
             /**
              * Inferred Filters
              * @default []
              */
             inferred_filters: components["schemas"]["MetadataFilter"][];
-            /** Mode */
-            mode: string;
-            /** Query */
-            query: string;
             /**
              * Retrieval Id
              * @description Where this search and its trace were saved (see /retrievals)
              */
             retrieval_id?: string | null;
-            trace: components["schemas"]["TraceOut"];
-            /** Warnings */
-            warnings: string[];
         };
         /** SearchRequest */
         SearchRequest: {
-            /**
-             * Collection Ids
-             * @description Search only these; default: all of them
-             */
-            collection_ids?: string[] | null;
-            context?: components["schemas"]["ContextOptions"];
-            /**
-             * Filters
-             * @description All must hold
-             */
-            filters?: components["schemas"]["MetadataFilter"][];
-            fusion?: components["schemas"]["FusionOptions"];
-            graph?: components["schemas"]["GraphOptions"];
-            /**
-             * History
-             * @description Earlier turns, oldest first; used by the 'rewrite' transform
-             */
-            history?: components["schemas"]["Turn"][];
-            /**
-             * Min Score
-             * @description Dense mode only: drop passages less similar than this
-             */
-            min_score?: number | null;
             /**
              * Mode
              * @default hybrid
@@ -3505,27 +4110,50 @@ export interface components {
              */
             mode: "dense" | "sparse" | "hybrid";
             /**
+             * Top K
+             * @default 10
+             */
+            top_k: number;
+            /**
              * Pool
              * @description Candidates taken from each channel
              * @default 50
              */
             pool: number;
+            /**
+             * Min Score
+             * @description Dense mode only: drop passages less similar than this
+             */
+            min_score?: number | null;
+            fusion?: components["schemas"]["FusionOptions"];
+            graph?: components["schemas"]["GraphOptions"];
+            rerank?: components["schemas"]["RerankOptions"];
+            transforms?: components["schemas"]["TransformOptions"];
+            self_query?: components["schemas"]["SelfQueryOptions"];
+            context?: components["schemas"]["ContextOptions"];
             /** Query */
             query: string;
+            /**
+             * Collection Ids
+             * @description Search only these; default: all of them
+             */
+            collection_ids?: string[] | null;
             /**
              * Record
              * @description Save the search and its trace so the Inspector can show it later
              * @default true
              */
             record: boolean;
-            rerank?: components["schemas"]["RerankOptions"];
-            self_query?: components["schemas"]["SelfQueryOptions"];
             /**
-             * Top K
-             * @default 10
+             * History
+             * @description Earlier turns, oldest first; used by the 'rewrite' transform
              */
-            top_k: number;
-            transforms?: components["schemas"]["TransformOptions"];
+            history?: components["schemas"]["Turn"][];
+            /**
+             * Filters
+             * @description All must hold
+             */
+            filters?: components["schemas"]["MetadataFilter"][];
         };
         /** SelfQueryOptions */
         SelfQueryOptions: {
@@ -3542,29 +4170,33 @@ export interface components {
         };
         /** SendMessage */
         SendMessage: {
-            /**
-             * Abstain Below
-             * @description Say 'not found' below this confidence; default: the workspace's
-             */
-            abstain_below?: number | null;
-            agent?: components["schemas"]["AgentOptions"];
+            /** @description How to search. Default: hybrid, top 8, reranked when a reranker is configured */
+            retrieval?: components["schemas"]["RetrievalOptions"] | null;
             /**
              * Collection Ids
              * @description Answer from only these collections; default: all
              */
             collection_ids?: string[] | null;
-            /** Content */
-            content: string;
             /**
              * Filters
              * @description Metadata filters, all must hold
              */
             filters?: components["schemas"]["MetadataFilter"][];
             /**
-             * Injection
-             * @description Treatment of suspicious passages; can only tighten the policy
+             * Persona
+             * @description Who the assistant should be (role and tone). It never overrides the workspace's rules or the grounding and safety rules
              */
-            injection?: ("off" | "flag" | "drop") | null;
+            persona?: string | null;
+            /**
+             * Model
+             * @description One of the allowed models; default: the server's
+             */
+            model?: string | null;
+            /**
+             * Temperature
+             * @default 0.1
+             */
+            temperature: number;
             /**
              * Max Tokens
              * @description Longest answer to generate
@@ -3572,17 +4204,25 @@ export interface components {
              */
             max_tokens: number;
             /**
+             * Prompt Version
+             * @description Pin a version of the answer prompt; default: the latest
+             */
+            prompt_version?: number | null;
+            /**
+             * Abstain Below
+             * @description Say 'not found' below this confidence; default: the workspace's
+             */
+            abstain_below?: number | null;
+            /**
              * Pii
              * @description Redact personal data; can only tighten the policy
              */
             pii?: ("off" | "context" | "all") | null;
             /**
-             * Prompt Version
-             * @description Pin a version of the answer prompt; default: the latest
+             * Injection
+             * @description Treatment of suspicious passages; can only tighten the policy
              */
-            prompt_version?: number | null;
-            /** @description How to search. Default: hybrid, top 8, reranked when a reranker is configured */
-            retrieval?: components["schemas"]["RetrievalOptions"] | null;
+            injection?: ("off" | "flag" | "drop") | null;
             /**
              * Rewrite Follow Ups
              * @description Make a follow-up question stand alone before searching
@@ -3596,29 +4236,23 @@ export interface components {
              * @enum {string}
              */
             strategy: "simple" | "auto" | "agent";
+            agent?: components["schemas"]["AgentOptions"];
+            /** Content */
+            content: string;
+            /**
+             * Agent Id
+             * @description Answer as this saved agent: its settings replace the ones sent
+             */
+            agent_id?: string | null;
             /**
              * Stream
              * @description Reply as server-sent events instead of one JSON body
              * @default false
              */
             stream: boolean;
-            /**
-             * Temperature
-             * @default 0.1
-             */
-            temperature: number;
         };
         /** SetBrief */
         SetBrief: {
-            /** Answerable */
-            answerable: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
@@ -3626,10 +4260,19 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Description */
+            description: string;
             /** Questions */
             questions: number;
+            /** Answerable */
+            answerable: number;
             /** Unreviewed */
             unreviewed: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -3638,6 +4281,8 @@ export interface components {
         };
         /** SetCreate */
         SetCreate: {
+            /** Name */
+            name: string;
             /**
              * Description
              * @default
@@ -3648,45 +4293,43 @@ export interface components {
              * @description Questions to start with, one JSON object per line
              */
             jsonl?: string | null;
-            /** Name */
-            name: string;
         };
         /** SetOut */
         SetOut: {
-            /** Answerable */
-            answerable: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Items */
-            items: components["schemas"]["ItemOut"][];
             /** Name */
             name: string;
+            /** Description */
+            description: string;
             /** Questions */
             questions: number;
+            /** Answerable */
+            answerable: number;
             /** Unreviewed */
             unreviewed: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
              */
             updated_at: string;
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
         };
         /** SetUpdate */
         SetUpdate: {
-            /** Description */
-            description?: string | null;
             /** Name */
             name?: string | null;
+            /** Description */
+            description?: string | null;
         };
         /** SourceList */
         SourceList: {
@@ -3707,22 +4350,17 @@ export interface components {
         SourceType: "web" | "github";
         /** StageOut */
         StageOut: {
-            /** Details */
-            details: {
-                [key: string]: unknown;
-            };
             /** Name */
             name: string;
             /** Took Ms */
             took_ms: number;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
         };
         /** Started */
         Started: {
-            /**
-             * Events
-             * @description Where to follow it live (server-sent events)
-             */
-            events: string;
             /**
              * Run Id
              * Format: uuid
@@ -3730,38 +4368,43 @@ export interface components {
             run_id: string;
             /** Status */
             status: string;
+            /**
+             * Events
+             * @description Where to follow it live (server-sent events)
+             */
+            events: string;
         };
         /** StepOut */
         StepOut: {
+            /** Seq */
+            seq: number;
+            /** Kind */
+            kind: string;
+            /** Summary */
+            summary: string;
+            /** Tool */
+            tool: string | null;
+            /** Input */
+            input: {
+                [key: string]: unknown;
+            };
+            /** Result Size */
+            result_size: number;
+            /** Latency Ms */
+            latency_ms: number;
+            /** Tokens */
+            tokens: {
+                [key: string]: unknown;
+            };
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /** Data */
-            data: {
-                [key: string]: unknown;
-            };
-            /** Input */
-            input: {
-                [key: string]: unknown;
-            };
-            /** Kind */
-            kind: string;
-            /** Latency Ms */
-            latency_ms: number;
-            /** Result Size */
-            result_size: number;
-            /** Seq */
-            seq: number;
-            /** Summary */
-            summary: string;
-            /** Tokens */
-            tokens: {
-                [key: string]: unknown;
-            };
-            /** Tool */
-            tool: string | null;
         };
         /** TeamBody */
         TeamBody: {
@@ -3774,21 +4417,21 @@ export interface components {
         /** TeamBrief */
         TeamBrief: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description: string;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
             /** Name */
             name: string;
+            /** Description */
+            description: string;
             /** Roles */
             roles: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -3797,17 +4440,6 @@ export interface components {
         };
         /** TeamOut */
         TeamOut: {
-            /** Config */
-            config: {
-                [key: string]: unknown;
-            };
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Description */
-            description: string;
             /**
              * Id
              * Format: uuid
@@ -3815,8 +4447,15 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Description */
+            description: string;
             /** Roles */
             roles: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
             /**
              * Updated At
              * Format: date-time
@@ -3824,26 +4463,30 @@ export interface components {
             updated_at: string;
             /** Yaml */
             yaml: string;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
         };
         /** TeamRun */
         TeamRun: {
-            /** Abstain Below */
-            abstain_below?: number | null;
             /** Collection Ids */
             collection_ids?: string[] | null;
             /** Filters */
             filters?: components["schemas"]["MetadataFilter"][];
+            /** Pii */
+            pii?: ("off" | "context" | "all") | null;
             /** Injection */
             injection?: ("off" | "flag" | "drop") | null;
+            /** Abstain Below */
+            abstain_below?: number | null;
+            /** Task */
+            task: string;
             /**
              * Max Llm Calls
              * @default 40
              */
             max_llm_calls: number;
-            /** Pii */
-            pii?: ("off" | "context" | "all") | null;
-            /** Task */
-            task: string;
             /**
              * Timeout S
              * @default 240
@@ -3852,6 +4495,19 @@ export interface components {
         };
         /** TextDocumentCreate */
         TextDocumentCreate: {
+            /**
+             * Title
+             * @example Refund policy
+             */
+            title: string;
+            /** Text */
+            text: string;
+            /**
+             * Format
+             * @default text
+             * @enum {string}
+             */
+            format: "text" | "markdown";
             /**
              * Attributes
              * @example {
@@ -3864,37 +4520,36 @@ export interface components {
             attributes?: {
                 [key: string]: unknown;
             };
-            /**
-             * Format
-             * @default text
-             * @enum {string}
-             */
-            format: "text" | "markdown";
-            /** Text */
-            text: string;
-            /**
-             * Title
-             * @example Refund policy
-             */
-            title: string;
         };
         /** TokenOut */
         TokenOut: {
             /** Access Token */
             access_token: string;
             /**
-             * Expires In
-             * @description Seconds until the token expires
-             */
-            expires_in: number;
-            /**
              * Token Type
              * @default bearer
              */
             token_type: string;
+            /**
+             * Expires In
+             * @description Seconds until the token expires
+             */
+            expires_in: number;
         };
         /** TraceOut */
         TraceOut: {
+            /** Schema Version */
+            schema_version: number;
+            /** Query */
+            query: string;
+            /** Options */
+            options: {
+                [key: string]: unknown;
+            };
+            /** Total Ms */
+            total_ms: number;
+            /** Stages */
+            stages: components["schemas"]["StageOut"][];
             /**
              * Chunks
              * @description What to show for each passage the trace mentions, so it reads on its own
@@ -3904,36 +4559,14 @@ export interface components {
                     [key: string]: unknown;
                 };
             };
-            /** Options */
-            options: {
-                [key: string]: unknown;
-            };
-            /** Query */
-            query: string;
-            /** Schema Version */
-            schema_version: number;
-            /** Stages */
-            stages: components["schemas"]["StageOut"][];
-            /** Total Ms */
-            total_ms: number;
         };
         /** TransformOptions */
         TransformOptions: {
             /**
-             * Decompose
+             * Rewrite
              * @default false
              */
-            decompose: boolean;
-            /**
-             * Hyde
-             * @default false
-             */
-            hyde: boolean;
-            /**
-             * Max Sub Questions
-             * @default 4
-             */
-            max_sub_questions: number;
+            rewrite: boolean;
             /**
              * Multi Query
              * @default false
@@ -3945,95 +4578,84 @@ export interface components {
              */
             multi_query_count: number;
             /**
-             * Rewrite
+             * Hyde
              * @default false
              */
-            rewrite: boolean;
+            hyde: boolean;
             /**
              * Step Back
              * @default false
              */
             step_back: boolean;
+            /**
+             * Decompose
+             * @default false
+             */
+            decompose: boolean;
+            /**
+             * Max Sub Questions
+             * @default 4
+             */
+            max_sub_questions: number;
         };
         /** Turn */
         Turn: {
-            /** Content */
-            content: string;
             /** Role */
             role: string;
+            /** Content */
+            content: string;
         };
         /** UrlDocumentCreate */
         UrlDocumentCreate: {
-            /** Attributes */
-            attributes?: {
-                [key: string]: unknown;
-            };
-            /** Title */
-            title?: string | null;
             /**
              * Url
              * @example https://example.com/docs/faq.html
              */
             url: string;
+            /** Title */
+            title?: string | null;
+            /** Attributes */
+            attributes?: {
+                [key: string]: unknown;
+            };
         };
         /** UserOut */
         UserOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Display Name */
-            display_name: string;
-            /** Email */
-            email: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            /** Email */
+            email: string;
+            /** Display Name */
+            display_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** ValidationError */
         ValidationError: {
-            /** Context */
-            ctx?: Record<string, never>;
-            /** Input */
-            input?: unknown;
             /** Location */
             loc: (string | number)[];
             /** Message */
             msg: string;
             /** Error Type */
             type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
         /** WebSourceConfig */
         WebSourceConfig: {
             /**
-             * Delay S
-             * @default 0.5
+             * Url
+             * @example https://docs.example.com/
              */
-            delay_s: number;
-            /**
-             * Exclude
-             * @description Path globs
-             */
-            exclude?: string[];
-            /**
-             * Include
-             * @description Path globs
-             */
-            include?: string[];
-            /**
-             * Max Depth
-             * @description Link depth (links mode)
-             * @default 1
-             */
-            max_depth: number;
-            /**
-             * Max Pages
-             * @default 50
-             */
-            max_pages: number;
+            url: string;
             /**
              * Mode
              * @description sitemap: read sitemap.xml (url may be the site, a folder or a sitemap). links: follow links from the url.
@@ -4042,27 +4664,61 @@ export interface components {
              */
             mode: "sitemap" | "links";
             /**
+             * Max Pages
+             * @default 50
+             */
+            max_pages: number;
+            /**
+             * Max Depth
+             * @description Link depth (links mode)
+             * @default 1
+             */
+            max_depth: number;
+            /**
+             * Include
+             * @description Path globs
+             */
+            include?: string[];
+            /**
+             * Exclude
+             * @description Path globs
+             */
+            exclude?: string[];
+            /**
+             * Delay S
+             * @default 0.5
+             */
+            delay_s: number;
+            /**
              * Prune
              * @description Remove documents whose page is gone (only after a full sync)
              * @default true
              */
             prune: boolean;
-            /**
-             * Url
-             * @example https://docs.example.com/
-             */
-            url: string;
         };
         /** WebSourceCreate */
         WebSourceCreate: {
-            config: components["schemas"]["WebSourceConfig"];
-            /** Name */
-            name?: string | null;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             type: "web";
+            /** Name */
+            name?: string | null;
+            config: components["schemas"]["WebSourceConfig"];
+        };
+        /** WebhookToken */
+        WebhookToken: {
+            /** Token */
+            token: string;
+        };
+        /** WebhookTrigger */
+        WebhookTrigger: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "webhook";
         };
         /** WorkspaceCreate */
         WorkspaceCreate: {
@@ -4087,26 +4743,60 @@ export interface components {
         /** WorkspaceOut */
         WorkspaceOut: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
             /** Name */
             name: string;
+            /** Slug */
+            slug: string;
             /** Plan */
             plan: string;
             /** @description The caller's role in this workspace */
             role: components["schemas"]["Role"];
-            /** Slug */
-            slug: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** WorkspacePolicy */
         WorkspacePolicy: {
+            /**
+             * Instructions
+             * @description House rules for the assistant
+             * @default
+             */
+            instructions: string;
+            /**
+             * Blocked Terms
+             * @description Phrases (case-insensitive) the assistant will not discuss
+             */
+            blocked_terms?: string[];
+            /**
+             * Refusal Message
+             * @default I can't help with that in this workspace.
+             */
+            refusal_message: string;
+            /**
+             * Disclaimer
+             * @description Appended to every answer
+             * @default
+             */
+            disclaimer: string;
+            /**
+             * Pii
+             * @default off
+             * @enum {string}
+             */
+            pii: "off" | "context" | "all";
+            /**
+             * Injection
+             * @default flag
+             * @enum {string}
+             */
+            injection: "off" | "flag" | "drop";
             /**
              * Abstain Below
              * @description Answer only above this confidence (default: the server's)
@@ -4117,40 +4807,48 @@ export interface components {
              * @description Tools agents may use here (default: every configured tool)
              */
             allowed_tools?: string[] | null;
+        };
+        /** WorkspaceSourceOut */
+        WorkspaceSourceOut: {
             /**
-             * Blocked Terms
-             * @description Phrases (case-insensitive) the assistant will not discuss
+             * Id
+             * Format: uuid
              */
-            blocked_terms?: string[];
+            id: string;
             /**
-             * Disclaimer
-             * @description Appended to every answer
-             * @default
+             * Collection Id
+             * Format: uuid
              */
-            disclaimer: string;
+            collection_id: string;
+            type: components["schemas"]["SourceType"];
+            /** Name */
+            name: string;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            status: components["schemas"]["SourceStatus"];
+            /** Stats */
+            stats: {
+                [key: string]: unknown;
+            };
+            /** Error */
+            error: string | null;
+            /** Document Count */
+            document_count: number;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Last Synced At */
+            last_synced_at: string | null;
             /**
-             * Injection
-             * @default flag
-             * @enum {string}
+             * Created At
+             * Format: date-time
              */
-            injection: "off" | "flag" | "drop";
-            /**
-             * Instructions
-             * @description House rules for the assistant
-             * @default
-             */
-            instructions: string;
-            /**
-             * Pii
-             * @default off
-             * @enum {string}
-             */
-            pii: "off" | "context" | "all";
-            /**
-             * Refusal Message
-             * @default I can't help with that in this workspace.
-             */
-            refusal_message: string;
+            created_at: string;
+            /** Collection Name */
+            collection_name: string;
         };
         /** WorkspaceUpdate */
         WorkspaceUpdate: {
@@ -4160,228 +4858,228 @@ export interface components {
         /** RunBrief */
         app__api__agents__RunBrief: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
             /** Kind */
             kind: string;
-            /** Progress */
-            progress: number;
             /** Question */
             question: string;
-            /** Route */
-            route: string | null;
-            /** Started At */
-            started_at: string | null;
             /** Status */
             status: string;
+            /** Progress */
+            progress: number;
+            /** Route */
+            route: string | null;
+            /** Error */
+            error: string | null;
             /** Usage */
             usage: {
                 [key: string]: unknown;
             };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
         };
         /** RunOut */
         app__api__agents__RunOut: {
             /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
-            /**
              * Id
              * Format: uuid
              */
             id: string;
             /** Kind */
             kind: string;
-            /** Options */
-            options: {
-                [key: string]: unknown;
-            };
-            /** Progress */
-            progress: number;
             /** Question */
             question: string;
-            /** Result */
-            result: {
-                [key: string]: unknown;
-            } | null;
-            /** Route */
-            route: string | null;
-            /** Started At */
-            started_at: string | null;
             /** Status */
             status: string;
-            /** Steps */
-            steps: components["schemas"]["StepOut"][];
+            /** Progress */
+            progress: number;
+            /** Route */
+            route: string | null;
+            /** Error */
+            error: string | null;
             /** Usage */
             usage: {
                 [key: string]: unknown;
             };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Options */
+            options: {
+                [key: string]: unknown;
+            };
+            /** Result */
+            result: {
+                [key: string]: unknown;
+            } | null;
+            /** Steps */
+            steps: components["schemas"]["StepOut"][];
         };
         /** SourceOut */
         app__api__answer__SourceOut: {
-            /** Char End */
-            char_end: number;
-            /** Char Start */
-            char_start: number;
-            /** Chunk Ids */
-            chunk_ids: string[];
-            /**
-             * Collection Id
-             * Format: uuid
-             */
-            collection_id: string;
+            /** Label */
+            label: string;
+            /** Title */
+            title: string;
+            /** Page */
+            page: number | null;
+            /** Heading Path */
+            heading_path: string[];
             /**
              * Document Id
              * Format: uuid
              */
             document_id: string;
-            /** Flagged */
-            flagged?: string | null;
-            /** Heading Path */
-            heading_path: string[];
-            /**
-             * Kind
-             * @default passage
-             */
-            kind: string;
-            /** Label */
-            label: string;
-            /** Page */
-            page: number | null;
-            /** Passages */
-            passages: components["schemas"]["PassageOut"][];
-            /** Score */
-            score: number;
-            /** Text */
-            text: string;
-            /** Title */
-            title: string;
-            /** Tokens */
-            tokens: number;
-            /** Url */
-            url?: string | null;
-        };
-        /** RunBrief */
-        app__api__eval__RunBrief: {
-            /** Config Name */
-            config_name: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Metrics */
-            metrics: {
-                [key: string]: number;
-            };
-            /** Progress */
-            progress: number;
-            /** Status */
-            status: string;
-            /** Suite */
-            suite: string;
-        };
-        /** RunOut */
-        app__api__eval__RunOut: {
-            /** Config */
-            config: {
-                [key: string]: unknown;
-            };
-            /** Config Name */
-            config_name: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Metrics */
-            metrics: {
-                [key: string]: number;
-            };
-            /** Progress */
-            progress: number;
-            /** Report */
-            report: {
-                [key: string]: unknown;
-            } | null;
-            /** Status */
-            status: string;
-            /** Suite */
-            suite: string;
-        };
-        /** SourceOut */
-        app__api__sources__SourceOut: {
             /**
              * Collection Id
              * Format: uuid
              */
             collection_id: string;
-            /** Config */
-            config: {
-                [key: string]: unknown;
-            };
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+            /** Chunk Ids */
+            chunk_ids: string[];
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
+            /** Score */
+            score: number;
+            /** Tokens */
+            tokens: number;
+            /** Text */
+            text: string;
+            /** Flagged */
+            flagged?: string | null;
             /**
-             * Created At
-             * Format: date-time
+             * Kind
+             * @default passage
              */
-            created_at: string;
-            /** Document Count */
-            document_count: number;
-            /** Error */
-            error: string | null;
-            /** Finished At */
-            finished_at: string | null;
+            kind: string;
+            /** Url */
+            url?: string | null;
+        };
+        /** RunBrief */
+        app__api__eval__RunBrief: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Last Synced At */
-            last_synced_at: string | null;
+            /** Suite */
+            suite: string;
+            /** Config Name */
+            config_name: string;
+            /** Status */
+            status: string;
+            /** Progress */
+            progress: number;
+            /** Metrics */
+            metrics: {
+                [key: string]: number;
+            };
+            /** Error */
+            error: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+        };
+        /** RunOut */
+        app__api__eval__RunOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Suite */
+            suite: string;
+            /** Config Name */
+            config_name: string;
+            /** Status */
+            status: string;
+            /** Progress */
+            progress: number;
+            /** Metrics */
+            metrics: {
+                [key: string]: number;
+            };
+            /** Error */
+            error: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Report */
+            report: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** SourceOut */
+        app__api__sources__SourceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Collection Id
+             * Format: uuid
+             */
+            collection_id: string;
+            type: components["schemas"]["SourceType"];
             /** Name */
             name: string;
-            /** Started At */
-            started_at: string | null;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            status: components["schemas"]["SourceStatus"];
             /** Stats */
             stats: {
                 [key: string]: unknown;
             };
-            status: components["schemas"]["SourceStatus"];
-            type: components["schemas"]["SourceType"];
+            /** Error */
+            error: string | null;
+            /** Document Count */
+            document_count: number;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Last Synced At */
+            last_synced_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
     };
     responses: never;
@@ -4410,112 +5108,6 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
-                };
-            };
-        };
-    };
-    login_v1_auth_login_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LoginIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    me_v1_auth_me_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserOut"];
-                };
-            };
-        };
-    };
-    register_v1_auth_register_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegisterIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_prompts_v1_prompts_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PromptOut"][];
                 };
             };
         };
@@ -4608,6 +5200,92 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_v1_auth_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    login_v1_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_v1_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
                 };
             };
         };
@@ -4759,77 +5437,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorkspaceOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    answer_v1_workspaces__workspace_id__answer_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AnswerRequest"];
-            };
-        };
-        responses: {
-            /** @description JSON, or SSE if stream */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AnswerOut"];
-                    "text/event-stream": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    preview_chunking_v1_workspaces__workspace_id__chunking_preview_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PreviewRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PreviewOut"];
                 };
             };
             /** @description Validation Error */
@@ -5255,12 +5862,10 @@ export interface operations {
             };
         };
     };
-    list_chunks_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__chunks_get: {
+    get_parsed_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__parsed_get: {
         parameters: {
             query?: {
-                kind?: ("chunk" | "parent" | "child") | null;
-                limit?: number;
-                offset?: number;
+                include_text?: boolean;
             };
             header?: never;
             path: {
@@ -5278,7 +5883,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ChunkList"];
+                    "application/json": components["schemas"]["ParsedOut"];
                 };
             };
             /** @description Validation Error */
@@ -5323,10 +5928,142 @@ export interface operations {
             };
         };
     };
-    get_parsed_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__parsed_get: {
+    list_jobs_v1_workspaces__workspace_id__jobs_get: {
         parameters: {
             query?: {
-                include_text?: boolean;
+                state?: components["schemas"]["JobState"] | null;
+                document_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_job_v1_workspaces__workspace_id__jobs__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_job_v1_workspaces__workspace_id__jobs__job_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    job_events_v1_workspaces__workspace_id__jobs__job_id__events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_chunks_v1_workspaces__workspace_id__collections__collection_id__documents__document_id__chunks_get: {
+        parameters: {
+            query?: {
+                kind?: ("chunk" | "parent" | "child") | null;
+                limit?: number;
+                offset?: number;
             };
             header?: never;
             path: {
@@ -5344,7 +6081,42 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ParsedOut"];
+                    "application/json": components["schemas"]["ChunkList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_chunking_v1_workspaces__workspace_id__chunking_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewOut"];
                 };
             };
             /** @description Validation Error */
@@ -5395,7 +6167,7 @@ export interface operations {
             };
         };
     };
-    graph_summary_v1_workspaces__workspace_id__collections__collection_id__graph_get: {
+    reindex_collection_v1_workspaces__workspace_id__collections__collection_id__reindex_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -5405,175 +6177,9 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GraphSummary"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_communities_v1_workspaces__workspace_id__collections__collection_id__graph_communities_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                collection_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CommunityOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_entities_v1_workspaces__workspace_id__collections__collection_id__graph_entities_get: {
-        parameters: {
-            query?: {
-                q?: string | null;
-                type?: string | null;
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                collection_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EntityOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    entity_detail_v1_workspaces__workspace_id__collections__collection_id__graph_entities__entity_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                collection_id: string;
-                entity_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EntityDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    rebuild_v1_workspaces__workspace_id__collections__collection_id__graph_rebuild_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                collection_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GraphSummary"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    graph_search_v1_workspaces__workspace_id__collections__collection_id__graph_search_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                collection_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
+        requestBody?: {
             content: {
-                "application/json": components["schemas"]["GraphSearchRequest"];
+                "application/json": components["schemas"]["CollectionReindex"] | null;
             };
         };
         responses: {
@@ -5583,7 +6189,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GraphSearchOut"];
+                    "application/json": components["schemas"]["ReindexOut"];
                 };
             };
             /** @description Validation Error */
@@ -5616,42 +6222,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IndexStatus"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    reindex_collection_v1_workspaces__workspace_id__collections__collection_id__reindex_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                collection_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["CollectionReindex"] | null;
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReindexOut"];
                 };
             };
             /** @description Validation Error */
@@ -5820,6 +6390,433 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["app__api__sources__SourceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_workspace_sources_v1_workspaces__workspace_id__sources_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceSourceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_v1_workspaces__workspace_id__search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    filterable_fields_v1_workspaces__workspace_id__search_fields_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_retrievals_v1_workspaces__workspace_id__retrievals_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetrievalList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                retrieval_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetrievalDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                retrieval_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_v1_workspaces__workspace_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description JSON, or SSE if stream */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerOut"];
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_policy_v1_workspaces__workspace_id__policy_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspacePolicy"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_policy_v1_workspaces__workspace_id__policy_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkspacePolicy"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspacePolicy"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_facts_v1_workspaces__workspace_id__memory_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_fact_v1_workspaces__workspace_id__memory_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FactCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_fact_v1_workspaces__workspace_id__memory__fact_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fact_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_fact_v1_workspaces__workspace_id__memory__fact_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fact_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FactUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactOut"];
                 };
             };
             /** @description Validation Error */
@@ -6076,47 +7073,11 @@ export interface operations {
             };
         };
     };
-    compare_runs_v1_workspaces__workspace_id__eval_compare_get: {
-        parameters: {
-            query: {
-                base: string;
-                head: string;
-            };
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_feedback_v1_workspaces__workspace_id__eval_feedback_get: {
+    list_prompts_v1_prompts_get: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                workspace_id: string;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -6127,25 +7088,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FeedbackOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["PromptOut"][];
                 };
             };
         };
     };
-    list_runs_v1_workspaces__workspace_id__eval_runs_get: {
+    list_runs_v1_workspaces__workspace_id__runs_get: {
         parameters: {
             query?: {
-                set_id?: string | null;
+                kind?: string | null;
+                status?: string | null;
                 limit?: number;
+                offset?: number;
             };
             header?: never;
             path: {
@@ -6161,7 +7115,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__eval__RunBrief"][];
+                    "application/json": components["schemas"]["RunList"];
                 };
             };
             /** @description Validation Error */
@@ -6175,42 +7129,7 @@ export interface operations {
             };
         };
     };
-    start_run_v1_workspaces__workspace_id__eval_runs_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RunStart"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["app__api__eval__RunBrief"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_run_v1_workspaces__workspace_id__eval_runs__run_id__get: {
+    get_run_v1_workspaces__workspace_id__runs__run_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -6228,7 +7147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__eval__RunOut"];
+                    "application/json": components["schemas"]["app__api__agents__RunOut"];
                 };
             };
             /** @description Validation Error */
@@ -6242,7 +7161,7 @@ export interface operations {
             };
         };
     };
-    delete_run_v1_workspaces__workspace_id__eval_runs__run_id__delete: {
+    delete_run_v1_workspaces__workspace_id__runs__run_id__delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -6272,7 +7191,37 @@ export interface operations {
             };
         };
     };
-    run_report_v1_workspaces__workspace_id__eval_runs__run_id__report_md_get: {
+    run_events_v1_workspaces__workspace_id__runs__run_id__events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_run_v1_workspaces__workspace_id__runs__run_id__cancel_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -6290,7 +7239,861 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/json": components["schemas"]["app__api__agents__RunBrief"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_research_v1_workspaces__workspace_id__research_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Started"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    team_template_v1_workspaces__workspace_id__teams_template_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_teams_v1_workspaces__workspace_id__teams_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamBrief"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_team_v1_workspaces__workspace_id__teams_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_team_v1_workspaces__workspace_id__teams__team_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                team_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_team_v1_workspaces__workspace_id__teams__team_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                team_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_team_v1_workspaces__workspace_id__teams__team_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                team_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_team_endpoint_v1_workspaces__workspace_id__teams__team_id__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                team_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamRun"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Started"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_agents_v1_workspaces__workspace_id__agents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_agent_v1_workspaces__workspace_id__agents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_agent_v1_workspaces__workspace_id__agents__agent_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agent_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_agent_v1_workspaces__workspace_id__agents__agent_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agent_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_agent_v1_workspaces__workspace_id__agents__agent_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                agent_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    agent_options_v1_workspaces__workspace_id__agent_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentOptionsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_templates_v1_workspaces__workspace_id__agent_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentTemplateOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clone_template_v1_workspaces__workspace_id__agent_templates__key__clone_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClonedTemplate"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_automations_v1_workspaces__workspace_id__automations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_automation_v1_workspaces__workspace_id__automations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationSaved"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    automation_options_v1_workspaces__workspace_id__automations_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationOptions"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_automation_v1_workspaces__workspace_id__automations__automation_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutomationBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationSaved"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_automation_v1_workspaces__workspace_id__automations__automation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_enabled_v1_workspaces__workspace_id__automations__automation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnabledUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_now_v1_workspaces__workspace_id__automations__automation_id__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationQueued"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rotate_token_v1_workspaces__workspace_id__automations__automation_id__rotate_token_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookToken"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_automation_runs_v1_workspaces__workspace_id__automations__automation_id__runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                automation_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    webhook_v1_hooks__automation_id__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-atlas-token"?: string | null;
+            };
+            path: {
+                automation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationQueued"];
                 };
             };
             /** @description Validation Error */
@@ -6468,7 +8271,7 @@ export interface operations {
             };
         };
     };
-    export_set_v1_workspaces__workspace_id__eval_sets__set_id__export_get: {
+    add_item_v1_workspaces__workspace_id__eval_sets__set_id__items_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -6478,15 +8281,19 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -6536,7 +8343,7 @@ export interface operations {
             };
         };
     };
-    add_item_v1_workspaces__workspace_id__eval_sets__set_id__items_post: {
+    export_set_v1_workspaces__workspace_id__eval_sets__set_id__export_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -6546,19 +8353,15 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemIn"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
-            201: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -6640,6 +8443,37 @@ export interface operations {
             };
         };
     };
+    list_feedback_v1_workspaces__workspace_id__eval_feedback_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     promote_v1_workspaces__workspace_id__eval_sets__set_id__promote_post: {
         parameters: {
             query?: never;
@@ -6676,13 +8510,11 @@ export interface operations {
             };
         };
     };
-    list_jobs_v1_workspaces__workspace_id__jobs_get: {
+    list_runs_v1_workspaces__workspace_id__eval_runs_get: {
         parameters: {
             query?: {
-                state?: components["schemas"]["JobState"] | null;
-                document_id?: string | null;
+                set_id?: string | null;
                 limit?: number;
-                offset?: number;
             };
             header?: never;
             path: {
@@ -6698,7 +8530,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["JobList"];
+                    "application/json": components["schemas"]["app__api__eval__RunBrief"][];
                 };
             };
             /** @description Validation Error */
@@ -6712,132 +8544,7 @@ export interface operations {
             };
         };
     };
-    get_job_v1_workspaces__workspace_id__jobs__job_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                job_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["JobOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    job_events_v1_workspaces__workspace_id__jobs__job_id__events_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                job_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    retry_job_v1_workspaces__workspace_id__jobs__job_id__retry_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                job_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["JobOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_facts_v1_workspaces__workspace_id__memory_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FactOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    add_fact_v1_workspaces__workspace_id__memory_post: {
+    start_run_v1_workspaces__workspace_id__eval_runs_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -6848,174 +8555,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["FactCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FactOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_fact_v1_workspaces__workspace_id__memory__fact_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                fact_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    update_fact_v1_workspaces__workspace_id__memory__fact_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                fact_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FactUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FactOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_policy_v1_workspaces__workspace_id__policy_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkspacePolicy"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    set_policy_v1_workspaces__workspace_id__policy_put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["WorkspacePolicy"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkspacePolicy"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    start_research_v1_workspaces__workspace_id__research_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResearchRequest"];
+                "application/json": components["schemas"]["RunStart"];
             };
         };
         responses: {
@@ -7025,7 +8565,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Started"];
+                    "application/json": components["schemas"]["app__api__eval__RunBrief"];
                 };
             };
             /** @description Validation Error */
@@ -7039,397 +8579,12 @@ export interface operations {
             };
         };
     };
-    list_retrievals_v1_workspaces__workspace_id__retrievals_get: {
+    compare_runs_v1_workspaces__workspace_id__eval_compare_get: {
         parameters: {
-            query?: {
-                limit?: number;
-                offset?: number;
+            query: {
+                base: string;
+                head: string;
             };
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RetrievalList"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                retrieval_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RetrievalDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_retrieval_v1_workspaces__workspace_id__retrievals__retrieval_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                retrieval_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_runs_v1_workspaces__workspace_id__runs_get: {
-        parameters: {
-            query?: {
-                kind?: string | null;
-                status?: string | null;
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RunList"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_run_v1_workspaces__workspace_id__runs__run_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                run_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["app__api__agents__RunOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_run_v1_workspaces__workspace_id__runs__run_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                run_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    cancel_run_v1_workspaces__workspace_id__runs__run_id__cancel_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                run_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["app__api__agents__RunBrief"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    run_events_v1_workspaces__workspace_id__runs__run_id__events_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                run_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    search_v1_workspaces__workspace_id__search_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SearchRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SearchOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    filterable_fields_v1_workspaces__workspace_id__search_fields_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FieldOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    list_teams_v1_workspaces__workspace_id__teams_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamBrief"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_team_v1_workspaces__workspace_id__teams_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    team_template_v1_workspaces__workspace_id__teams_template_get: {
-        parameters: {
-            query?: never;
             header?: never;
             path: {
                 workspace_id: string;
@@ -7458,12 +8613,12 @@ export interface operations {
             };
         };
     };
-    get_team_v1_workspaces__workspace_id__teams__team_id__get: {
+    get_run_v1_workspaces__workspace_id__eval_runs__run_id__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                team_id: string;
+                run_id: string;
                 workspace_id: string;
             };
             cookie?: never;
@@ -7476,7 +8631,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamOut"];
+                    "application/json": components["schemas"]["app__api__eval__RunOut"];
                 };
             };
             /** @description Validation Error */
@@ -7490,48 +8645,12 @@ export interface operations {
             };
         };
     };
-    update_team_v1_workspaces__workspace_id__teams__team_id__put: {
+    delete_run_v1_workspaces__workspace_id__eval_runs__run_id__delete: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                team_id: string;
-                workspace_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamBody"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    delete_team_v1_workspaces__workspace_id__teams__team_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                team_id: string;
+                run_id: string;
                 workspace_id: string;
             };
             cookie?: never;
@@ -7556,29 +8675,227 @@ export interface operations {
             };
         };
     };
-    run_team_endpoint_v1_workspaces__workspace_id__teams__team_id__run_post: {
+    run_report_v1_workspaces__workspace_id__eval_runs__run_id__report_md_get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                team_id: string;
+                run_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    graph_summary_v1_workspaces__workspace_id__collections__collection_id__graph_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_entities_v1_workspaces__workspace_id__collections__collection_id__graph_entities_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                type?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                collection_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    entity_detail_v1_workspaces__workspace_id__collections__collection_id__graph_entities__entity_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+                entity_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_communities_v1_workspaces__workspace_id__collections__collection_id__graph_communities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rebuild_v1_workspaces__workspace_id__collections__collection_id__graph_rebuild_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    graph_search_v1_workspaces__workspace_id__collections__collection_id__graph_search_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: string;
                 workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TeamRun"];
+                "application/json": components["schemas"]["GraphSearchRequest"];
             };
         };
         responses: {
             /** @description Successful Response */
-            202: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Started"];
+                    "application/json": components["schemas"]["GraphSearchOut"];
                 };
             };
             /** @description Validation Error */
