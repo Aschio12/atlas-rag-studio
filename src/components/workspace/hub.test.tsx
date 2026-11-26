@@ -27,6 +27,11 @@ function routes(over: Record<string, () => unknown> = {}) {
     "GET /v1/workspaces/:ws/collections": () => ({ items: [collection()], total: 1 }),
     "GET /v1/workspaces/:ws/runs": () => ({ items: [], total: 0 }),
     "GET /v1/workspaces/:ws/teams": () => [],
+    "GET /v1/workspaces/:ws/agents": () => [],
+    "GET /v1/workspaces/:ws/agent-templates": () => [],
+    "GET /v1/workspaces/:ws/agent-options": () => ({ models: ["fake-llm"], tools: [{ name: "search_collection", description: "" }], reranker: false }),
+    "GET /v1/workspaces/:ws/automations": () => [],
+    "GET /v1/workspaces/:ws/sources": () => [],
     "GET /v1/workspaces/:ws/teams/template": () => ({ yaml: "name: report-team\nroles: []\n" }),
     "GET /v1/workspaces/:ws/collections/:cid/sources": () => ({ items: [], total: 0 }),
     ...over,
@@ -114,7 +119,7 @@ describe("WorkspaceHub", () => {
     mockApi(routes());
     search = "tab=automations";
     renderWithQuery(<WorkspaceHub workspaceId={WS} />);
-    expect(await screen.findByText("Automations aren't available yet")).toBeInTheDocument();
+    expect(await screen.findByText("No automations yet")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("tab", { name: "AI teams" }));
     expect(replace).toHaveBeenCalledWith(`/w/${WS}/projects?tab=teams`, { scroll: false });
   });
@@ -229,27 +234,30 @@ describe("teams tab", () => {
     for (const role of ["Researcher", "Critic", "Writer"]) expect(screen.getByText(role)).toBeInTheDocument();
   });
 
-  it("starts the new-team form from the engine's example and creates the team", async () => {
+  it("builds a team visually and saves it as YAML", async () => {
     const api = mockApi(routes({ "POST /v1/workspaces/:ws/teams": () => json(team(), 201) as never }));
     renderWithQuery(<WorkspaceHub workspaceId={WS} />);
     await userEvent.click((await screen.findAllByRole("button", { name: /New team/ }))[0]!);
-    const dialog = await screen.findByRole("dialog", { name: "New AI team" });
-    const box = within(dialog).getByLabelText("Team (YAML)");
-    await waitFor(() => expect(box).toHaveValue("name: report-team\nroles: []\n"));
+    const dialog = await screen.findByRole("dialog", { name: "New team" });
+    await userEvent.type(await within(dialog).findByLabelText("Team name"), "report-team");
+    expect(within(dialog).getByRole("list", { name: "Roles and handoffs" })).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Remove critic" }));
     await userEvent.click(within(dialog).getByRole("button", { name: "Create team" }));
-    await waitFor(() => expect(api.called("POST", `/v1/workspaces/${WS}/teams`)[0]!.body).toEqual({ yaml: "name: report-team\nroles: []\n" }));
+    await waitFor(() => expect(api.called("POST", `/v1/workspaces/${WS}/teams`)).toHaveLength(1));
+    const { yaml } = api.called("POST", `/v1/workspaces/${WS}/teams`)[0]!.body as { yaml: string };
+    expect(yaml).toContain('name: "report-team"');
+    expect(yaml).not.toContain("kind: critic");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("shows the engine's explanation when the YAML is wrong and keeps the text", async () => {
-    mockApi(routes({ "POST /v1/workspaces/:ws/teams": () => problem(400, "Invalid team: roles: a team needs exactly one researcher") as never }));
+  it("shows the engine's explanation when a team is refused", async () => {
+    mockApi(routes({ "POST /v1/workspaces/:ws/teams": () => problem(409, "A team named 'x' already exists") as never }));
     renderWithQuery(<WorkspaceHub workspaceId={WS} />);
     await userEvent.click((await screen.findAllByRole("button", { name: /New team/ }))[0]!);
     const dialog = await screen.findByRole("dialog");
-    await waitFor(() => expect((within(dialog).getByLabelText("Team (YAML)") as HTMLTextAreaElement).value).toContain("report-team"));
+    await userEvent.type(await within(dialog).findByLabelText("Team name"), "x");
     await userEvent.click(within(dialog).getByRole("button", { name: "Create team" }));
-    expect(await within(dialog).findByRole("alert")).toHaveTextContent("a team needs exactly one researcher");
-    expect((within(dialog).getByLabelText("Team (YAML)") as HTMLTextAreaElement).value).toContain("report-team");
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("already exists");
   });
 
   it("deletes a team after confirming", async () => {
@@ -310,18 +318,25 @@ describe("import tab", () => {
     expect(await screen.findByText("That address is not allowed")).toBeInTheDocument();
   });
 
-  it("lists synced sources and syncs one on request", async () => {
-    const source = { id: "s1", name: "docs.example.com", type: "web", status: "done", document_count: 12, last_synced_at: iso(-3_600_000) };
+  it("lists every connector with its last sync log, and syncs one on request", async () => {
+    const source = {
+      id: "s1", collection_id: CID, collection_name: "Handbook", name: "docs.example.com", type: "web", status: "done", config: {}, error: null,
+      document_count: 12, started_at: iso(-3_700_000), finished_at: iso(-3_600_000), last_synced_at: iso(-3_600_000), created_at: iso(-9_000_000),
+      stats: { created: 11, failed: 1, log: [{ item: "https://docs.example.com/a", outcome: "created" }, { item: "https://docs.example.com/b", outcome: "failed", error: "HTTP 500" }] },
+    };
     const api = mockApi(
       routes({
-        "GET /v1/workspaces/:ws/collections/:cid/sources": () => ({ items: [source], total: 1 }),
+        "GET /v1/workspaces/:ws/sources": () => [source],
         "POST /v1/workspaces/:ws/collections/:cid/sources/:sid/sync": () => json({ ...source, status: "running" }, 202),
       }),
     );
     renderWithQuery(<WorkspaceHub workspaceId={WS} />);
     expect(await screen.findByText("docs.example.com")).toBeInTheDocument();
-    expect(screen.getByText(/12 documents/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Sync docs.example.com" }));
+    expect(screen.getByText(/into Handbook · 12 documents/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Last sync log/ }));
+    const lines = within(screen.getByRole("list", { name: "Sync log of docs.example.com" })).getAllByRole("listitem");
+    expect(lines[0]).toHaveTextContent("HTTP 500"); // failures come first
+    await userEvent.click(screen.getByRole("button", { name: "Sync docs.example.com now" }));
     await waitFor(() => expect(api.called("POST", `/v1/workspaces/${WS}/collections/${CID}/sources/s1/sync`)).toHaveLength(1));
   });
 });

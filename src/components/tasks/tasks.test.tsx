@@ -98,6 +98,7 @@ describe("CalendarPage", () => {
   const at = (day: number, hour: number) => new Date(2026, 10, day, hour).toISOString();
   const calRoutes = () =>
     routes({
+      "GET /v1/workspaces/:ws/automations": () => [],
       "GET /v1/workspaces/:ws/jobs": () => ({
         items: [
           job({ id: "a", document_title: "a.md", state: "done", finished_at: at(15, 9) }),
@@ -145,10 +146,11 @@ describe("CalendarPage", () => {
     expect(screen.getByRole("heading", { name: "October 2026" })).toBeInTheDocument();
   });
 
-  it("says it is a record, not a scheduler, and explains a failure", async () => {
+  it("says what is scheduled next, and explains a failure", async () => {
     mockApi(calRoutes());
     const { unmount } = renderWithQuery(<CalendarPage workspaceId={WS} today={today} />);
-    expect(await screen.findByText(/Scheduled automations arrive in a later phase/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Coming up" })).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing is scheduled/)).toBeInTheDocument();
     unmount();
     mockApi(routes({ "GET /v1/workspaces/:ws/jobs": () => problem(500, "x") as never, "GET /v1/workspaces/:ws/runs": () => problem(500, "y") as never }));
     renderWithQuery(<CalendarPage workspaceId={WS} today={today} />);

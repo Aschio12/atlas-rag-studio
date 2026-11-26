@@ -48,6 +48,7 @@ describe("Sidebar", () => {
       "Handbook",
       "Contracts",
       "Agents",
+      "Memory",
       "Tasks",
       "Calendar",
     ]);
@@ -92,7 +93,7 @@ describe("Sidebar", () => {
 
   it("as an icon rail keeps every page reachable by name and hides the labels and the project list", () => {
     wrap(<Sidebar {...sidebarProps({ collapsed: true })} />);
-    for (const name of ["Home", "Chat", "Projects", "Agents", "Tasks", "Calendar"]) {
+    for (const name of ["Home", "Chat", "Projects", "Agents", "Memory", "Tasks", "Calendar"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
     expect(screen.queryByText("Handbook")).toBeNull();
