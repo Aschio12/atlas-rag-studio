@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 9: agents, teams and automations
+
+- 9.6 Import hub: every connector in the workspace with its status, a new-connector form (website or GitHub), sync now, disconnect and the last sync's log with failures first.
+- 9.5 Memory page: add, edit, switch off and delete the facts the assistant is told.
+- 9.4 Automations: schedule (friendly presets or cron), new document or webhook triggers; ask an agent, send its answer to Slack, a webhook or email, or refresh a connector; history, run now, and a one-time webhook secret. The calendar shows what is coming up.
+- 9.3 Visual team builder (roles and handoffs, YAML preview), run a team on a task and read its transcript and report.
+- 9.2 Template gallery: five ready-made agents with sample data in one click.
+- 9.1 Agent builder with persona, projects, tools, model and retrieval settings, and a test chat beside the form.
+
 ## Phase 8: chat and the retrieval inspector
 
 - 8.8 Upload: a progress bar per file from the job's event stream (stage in words, retry, a preview once ready); a document preview with the parsed text (pages, headings, warnings) and a paged chunk browser (kind filter, enrichment, "show in text").

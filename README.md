@@ -2,7 +2,7 @@
 
 The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, ask questions and read the sources, look inside a retrieval, explore the knowledge graph, and keep an eye on agents, teams and background tasks.
 
-> **Status:** Phases 7 and 8 are built. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
+> **Status:** Phases 7 to 9 are built. Phase 9 adds the agent builder with a side-by-side test chat, agent templates with sample data, a visual team builder with run transcripts, automations, the memory page and the import hub. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
 
 ## Run it
 
@@ -28,6 +28,9 @@ src/app/(auth)/                 sign in and register
 src/app/(app)/w/                the signed-in app
    [workspaceId]/               home: project cards, templates, activity
    [workspaceId]/chat           the chat (the conversation is in ?c=)
+   [workspaceId]/agents/        the agent builder; runs/ is a run's transcript, memory the remembered facts
+   [workspaceId]/agents/        the agent builder (new, or one agent)
+   [workspaceId]/runs/, memory  a run's transcript; the facts the assistant is told
    [workspaceId]/projects/      the workspace page (tabs) and each project (documents, knowledge graph)
    [workspaceId]/tasks, calendar
 src/app/design/                 the design system page (/design), public
@@ -35,6 +38,7 @@ src/components/ui/              buttons, fields, cards, dialog, tabs, menus, toa
 src/components/shell/           sidebar and rail, breadcrumbs, user card, app shell
 src/components/chat/            messages, citations, the document viewer, inspector, agent timeline, feedback
 src/components/graph/           the knowledge graph view
+src/components/{agents,teams,automations,memory,imports}/   the Phase 9 screens (most are tabs of the workspace page)
 src/components/{home,workspace,tasks,auth}/   the screens (workspace also holds the upload and the document preview)
 src/lib/api/                    typed client, errors, token, query hooks
 src/lib/sse.ts                  server-sent events over fetch (the hook is beside it)
@@ -69,7 +73,11 @@ Light and dark themes (and "follow my system") are set before first paint, so th
 
 - **Never looked at in a browser, and never run against a live engine.** The tests run in jsdom (rendering, behaviour, roles and names, not layout or pixels) against a mocked `fetch`; `next build` type-checks and compiles every route, and the production server was started and its pages fetched. The request and response shapes come from the engine's own OpenAPI, so a mismatch is a compile error, and the engine's CORS and upload behaviour are tested on its side. Still, nobody has clicked through this on a screen: expect to adjust spacing and fix small things.
 - In jsdom a file upload cannot be inspected as multipart (its `FormData` does not travel through Node's `Request`); the form body is tested on its own.
-- Calendar and Automations are honest about the engine: it has no scheduler until a later phase, so Calendar records the past and Automations explains instead of pretending.
+- **Phase 9 details worth knowing.**
+  - The agent test chat sends the form as it is (saved or not) to the stateless answer endpoint, so nothing is stored and there is no feedback button there. The main chat page does not have an agent picker yet; agents are tried in the builder and used by automations and the API.
+  - Saving a team from the visual builder rewrites its YAML, so comments typed in YAML are lost.
+  - Only workspace admins can create or change automations. A webhook secret is shown once. A stored webhook address is never sent back; leave the field empty to keep it.
+  - Email needs SMTP settings on the engine and only goes to workspace members. No real email or Slack message has been sent while building this.
 - **Phase 8 details worth knowing.**
   - Answers are rendered by an in-house Markdown parser into React elements; there is no `innerHTML`, a link is followed only if it is http, https or mailto, and a test feeds it `<script>` and `javascript:` links. It supports what models write (headings, lists, tables, quotes, fenced code, bold, italic, links), not all of CommonMark. Code is not syntax-highlighted.
   - A stopped answer is not saved: the engine stores a turn only when it finishes, so Stop keeps the words on screen but they are gone after a reload (the screen says so).

@@ -27,3 +27,10 @@ Every colour is a CSS variable with a light and a dark value; components never u
 - **Nothing the model writes becomes markup.** Answers are parsed into data and rendered as elements.
 - **A way in without a pointer.** The graph has an entity list that does everything the picture does; nodes are buttons you can tab to.
 - **Don't pretend.** A stopped answer says it was not saved; a lost live feed says the list below still updates; an answer saved without a trace says so.
+
+## Agents and automations (Phase 9)
+
+- **Test beside the form.** The builder's chat uses what is on screen now, so a change can be tried before it is saved.
+- **Draw the handoffs.** A team is shown in the order work moves through it, with the critic's loop back drawn where it happens.
+- **Say it in words.** Every automation reads as a sentence: when it runs, then what it does.
+- **Secrets are one way.** A webhook secret appears once; a stored address shows only its host.
