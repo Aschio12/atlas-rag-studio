@@ -8,6 +8,7 @@ import { ErrorState, PageHeader } from "@/components/ui/states";
 import { Badge } from "@/components/ui/badge";
 import { describe } from "@/lib/api/errors";
 import { useEvalRuns, useJobs, useRuns } from "@/lib/api/hooks";
+import { ComingUp } from "./coming-up";
 import { activityByDay, dayKey, MONTH_NAMES, monthGrid, WEEKDAYS } from "@/lib/calendar";
 import { buildFeed } from "@/lib/feed";
 import { plural, timeAgo } from "@/lib/format";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A month of what happened: the days documents were processed, runs finished and evaluations
- * scored. It is a record, not a scheduler: the engine can't run things at a set time yet.
+ * scored, with the scheduled automations that are coming up underneath.
  */
 export function CalendarPage({ workspaceId, today }: { workspaceId: string; today?: Date }) {
   const now = useMemo(() => today ?? new Date(), [today]);
@@ -51,7 +52,7 @@ export function CalendarPage({ workspaceId, today }: { workspaceId: string; toda
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Calendar" description="When things happened in this workspace. Scheduled automations arrive in a later phase." />
+      <PageHeader title="Calendar" description="When things happened in this workspace, and what is scheduled next." />
 
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold tracking-tight" aria-live="polite">
@@ -142,6 +143,7 @@ export function CalendarPage({ workspaceId, today }: { workspaceId: string; toda
           </ul>
         )}
       </section>
+      <ComingUp workspaceId={workspaceId} />
     </div>
   );
 }

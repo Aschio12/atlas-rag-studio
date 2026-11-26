@@ -20,11 +20,9 @@ export const keys = {
   collections: (ws: string) => ["workspaces", ws, "collections"] as const,
   collection: (ws: string, id: string) => ["workspaces", ws, "collections", id] as const,
   documents: (ws: string, cid: string) => ["workspaces", ws, "collections", cid, "documents"] as const,
-  sources: (ws: string, cid: string) => ["workspaces", ws, "collections", cid, "sources"] as const,
   jobs: (ws: string) => ["workspaces", ws, "jobs"] as const,
   runs: (ws: string) => ["workspaces", ws, "runs"] as const,
   teams: (ws: string) => ["workspaces", ws, "teams"] as const,
-  teamTemplate: (ws: string) => ["workspaces", ws, "teams", "template"] as const,
   evalRuns: (ws: string) => ["workspaces", ws, "eval-runs"] as const,
 };
 
@@ -189,21 +187,6 @@ export function useDeleteDocument(workspaceId: string, collectionId: string) {
 
 // ---- sources, jobs, runs, teams, evaluations ------------------------------------------------
 
-export function useSources(workspaceId: string, collectionId: string | null) {
-  return useQuery({
-    queryKey: keys.sources(workspaceId, collectionId ?? "none"),
-    enabled: !!collectionId,
-    queryFn: async () =>
-      (
-        await call(
-          api.client.GET("/v1/workspaces/{workspace_id}/collections/{collection_id}/sources", {
-            params: { path: { workspace_id: workspaceId, collection_id: collectionId! } },
-          }),
-        )
-      ).items,
-  });
-}
-
 export function useJobs(workspaceId: string, limit = 50) {
   return useQuery({
     queryKey: [...keys.jobs(workspaceId), limit],
@@ -250,28 +233,6 @@ export function useTeams(workspaceId: string) {
   });
 }
 
-export function useTeamTemplate(workspaceId: string, enabled: boolean) {
-  return useQuery({
-    queryKey: keys.teamTemplate(workspaceId),
-    enabled,
-    staleTime: Infinity,
-    // the engine's schema leaves this response untyped; it is {"yaml": "<an example team>"}
-    queryFn: async () =>
-      (await call(
-        api.client.GET("/v1/workspaces/{workspace_id}/teams/template", { params: { path: { workspace_id: workspaceId } } }),
-      )) as { yaml: string },
-  });
-}
-
-export function useCreateTeam(workspaceId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (yaml: string) =>
-      call(api.client.POST("/v1/workspaces/{workspace_id}/teams", { params: { path: { workspace_id: workspaceId } }, body: { yaml } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.teams(workspaceId) }),
-  });
-}
-
 export function useDeleteTeam(workspaceId: string) {
   const qc = useQueryClient();
   return useMutation({
@@ -286,19 +247,6 @@ export function useEvalRuns(workspaceId: string, limit = 10) {
     queryKey: [...keys.evalRuns(workspaceId), limit],
     queryFn: () =>
       call(api.client.GET("/v1/workspaces/{workspace_id}/eval/runs", { params: { path: { workspace_id: workspaceId }, query: { limit } } })),
-  });
-}
-
-export function useSyncSource(workspaceId: string, collectionId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (sourceId: string) =>
-      call(
-        api.client.POST("/v1/workspaces/{workspace_id}/collections/{collection_id}/sources/{source_id}/sync", {
-          params: { path: { workspace_id: workspaceId, collection_id: collectionId, source_id: sourceId } },
-        }),
-      ),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.sources(workspaceId, collectionId) }),
   });
 }
 

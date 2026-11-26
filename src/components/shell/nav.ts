@@ -1,7 +1,7 @@
-import { Bot, CalendarDays, FolderKanban, Home, ListChecks, MessageSquareText, type LucideIcon } from "lucide-react";
+import { Bot, Brain, CalendarDays, FolderKanban, Home, ListChecks, MessageSquareText, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
-  key: "home" | "chat" | "projects" | "agents" | "tasks" | "calendar";
+  key: "home" | "chat" | "projects" | "agents" | "memory" | "tasks" | "calendar";
   label: string;
   href: string;
   icon: LucideIcon;
@@ -29,8 +29,9 @@ export function navItems(workspaceId: string): NavItem[] {
       label: "Agents",
       href: `${hub}?tab=agents`,
       icon: Bot,
-      isActive: (p, tab) => p === hub && tab === "agents",
+      isActive: (p, tab) => (p === hub && tab === "agents") || p.startsWith(`${base}/agents/`),
     },
+    { key: "memory", label: "Memory", href: `${base}/memory`, icon: Brain, isActive: (p) => p === `${base}/memory` },
     { key: "tasks", label: "Tasks", href: `${base}/tasks`, icon: ListChecks, isActive: (p) => p === `${base}/tasks` },
     {
       key: "calendar",
@@ -63,6 +64,12 @@ export function breadcrumbsFor(
       return trail;
     case "chat":
       return [...trail, { label: "Chat" }];
+    case "agents":
+      return [...trail, { label: "Agents", href: `/w/${id}/projects?tab=agents` }, { label: child === "new" ? "New agent" : "Agent" }];
+    case "runs":
+      return [...trail, { label: "Run" }];
+    case "memory":
+      return [...trail, { label: "Memory" }];
     case "tasks":
       return [...trail, { label: "Tasks" }];
     case "calendar":

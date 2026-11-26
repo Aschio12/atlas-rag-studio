@@ -10,7 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toaster";
 import { DeleteProjectDialog } from "@/components/workspace/delete-project-dialog";
-import { AgentsPanel, AutomationsPanel, ImportPanel, TeamsPanel } from "@/components/workspace/hub-panels";
+import { AutomationsTab } from "@/components/automations/automations-tab";
+import { TeamsTab } from "@/components/teams/teams-tab";
+import { AgentsPanel, ImportPanel } from "@/components/workspace/hub-panels";
 import { NewProjectDialog } from "@/components/workspace/new-project-dialog";
 import { ProjectList } from "@/components/workspace/project-list";
 import { describe } from "@/lib/api/errors";
@@ -125,10 +127,10 @@ export function WorkspaceHub({ workspaceId }: { workspaceId: string }) {
           <AgentsPanel workspaceId={workspaceId} />
         </TabsContent>
         <TabsContent value="teams">
-          <TeamsPanel workspaceId={workspaceId} />
+          <TeamsTab workspaceId={workspaceId} />
         </TabsContent>
         <TabsContent value="automations">
-          <AutomationsPanel />
+          <AutomationsTab workspaceId={workspaceId} />
         </TabsContent>
         <TabsContent value="import">
           <ImportPanel workspaceId={workspaceId} onNewProject={() => setCreating(true)} />
