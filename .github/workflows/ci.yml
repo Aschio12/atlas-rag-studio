@@ -23,3 +23,11 @@ jobs:
       - run: npm ci
       - run: npm run api:types
       - run: git diff --exit-code src/lib/api/schema.d.ts
+  audit:
+    # Known vulnerabilities in what ships to users (Phase 10.3).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm audit --omit=dev --audit-level=high
