@@ -9,8 +9,8 @@ const active = (path: string, tab: string | null = null) =>
     .map((i) => i.key);
 
 describe("navItems", () => {
-  it("lists the seven pages of a workspace in order", () => {
-    expect(navItems(ID).map((i) => i.label)).toEqual(["Home", "Chat", "Projects", "Agents", "Memory", "Tasks", "Calendar"]);
+  it("lists the nine pages of a workspace in order", () => {
+    expect(navItems(ID).map((i) => i.label)).toEqual(["Home", "Chat", "Projects", "Agents", "Memory", "Tasks", "Calendar", "Usage", "Developers"]);
     expect(items.home!.href).toBe("/w/ws-1");
     expect(items.projects!.href).toBe("/w/ws-1/projects");
     expect(items.agents!.href).toBe("/w/ws-1/projects?tab=agents");

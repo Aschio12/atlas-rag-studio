@@ -51,6 +51,8 @@ describe("Sidebar", () => {
       "Memory",
       "Tasks",
       "Calendar",
+      "Usage",
+      "Developers",
     ]);
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Tasks" })).not.toHaveAttribute("aria-current");
@@ -93,7 +95,7 @@ describe("Sidebar", () => {
 
   it("as an icon rail keeps every page reachable by name and hides the labels and the project list", () => {
     wrap(<Sidebar {...sidebarProps({ collapsed: true })} />);
-    for (const name of ["Home", "Chat", "Projects", "Agents", "Memory", "Tasks", "Calendar"]) {
+    for (const name of ["Home", "Chat", "Projects", "Agents", "Memory", "Tasks", "Calendar", "Usage", "Developers"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
     expect(screen.queryByText("Handbook")).toBeNull();

@@ -1,7 +1,7 @@
-import { Bot, Brain, CalendarDays, FolderKanban, Home, ListChecks, MessageSquareText, type LucideIcon } from "lucide-react";
+import { Bot, Brain, CalendarDays, Code2, Gauge, FolderKanban, Home, ListChecks, MessageSquareText, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
-  key: "home" | "chat" | "projects" | "agents" | "memory" | "tasks" | "calendar";
+  key: "home" | "chat" | "projects" | "agents" | "memory" | "usage" | "developers" | "tasks" | "calendar";
   label: string;
   href: string;
   icon: LucideIcon;
@@ -40,6 +40,8 @@ export function navItems(workspaceId: string): NavItem[] {
       icon: CalendarDays,
       isActive: (p) => p === `${base}/calendar`,
     },
+    { key: "usage", label: "Usage", href: `${base}/usage`, icon: Gauge, isActive: (p) => p === `${base}/usage` },
+    { key: "developers", label: "Developers", href: `${base}/developers`, icon: Code2, isActive: (p) => p === `${base}/developers` },
   ];
 }
 
@@ -70,6 +72,10 @@ export function breadcrumbsFor(
       return [...trail, { label: "Run" }];
     case "memory":
       return [...trail, { label: "Memory" }];
+    case "usage":
+      return [...trail, { label: "Usage" }];
+    case "developers":
+      return [...trail, { label: "Developers" }];
     case "tasks":
       return [...trail, { label: "Tasks" }];
     case "calendar":
