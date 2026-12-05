@@ -2,7 +2,7 @@
 
 The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, ask questions and read the sources, look inside a retrieval, explore the knowledge graph, and keep an eye on agents, teams and background tasks.
 
-> **Status:** Phases 7 to 9 are built. Phase 9 adds the agent builder with a side-by-side test chat, agent templates with sample data, a visual team builder with run transcripts, automations, the memory page and the import hub. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
+> **Status:** Phases 7 to 10 are built. Phase 10 adds a usage page and a developers page (API keys, MCP, the chat widget). Phase 9 adds the agent builder with a side-by-side test chat, agent templates with sample data, a visual team builder with run transcripts, automations, the memory page and the import hub. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
 
 ## Run it
 
@@ -64,6 +64,12 @@ Every failure becomes an `ApiError` (RFC 9457 problem documents from the engine,
 ## Sign-in and the token
 
 The engine issues a short-lived bearer token. Studio keeps it in `localStorage` so a reload does not sign you out. Any script on the page can read localStorage; the UI loads no third-party scripts, and the move to an httpOnly cookie would be a change in `src/lib/api/token.ts` and the engine's auth, not in the pages. A 401 from the engine clears the token and sends you to sign in again.
+
+## Usage and developers (Phase 10)
+
+- **Usage** shows documents, storage and today's questions against the engine's limits, daily counts (with every number in a table), and documents whose processing failed for good, to retry or discard. Days are in UTC.
+- **Developers** (admins) creates API keys, shows the commands to connect an MCP client, and registers websites for the chat widget with the `<script>` snippet to paste. A widget can only use an agent that is limited to certain projects.
+- The widget itself is served by the engine, not by Studio.
 
 ## Accessibility and themes
 
