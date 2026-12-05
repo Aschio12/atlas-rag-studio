@@ -34,3 +34,9 @@ Every colour is a CSS variable with a light and a dark value; components never u
 - **Draw the handoffs.** A team is shown in the order work moves through it, with the critic's loop back drawn where it happens.
 - **Say it in words.** Every automation reads as a sentence: when it runs, then what it does.
 - **Secrets are one way.** A webhook secret appears once; a stored address shows only its host.
+
+## Usage and developers (Phase 10)
+
+- **A limit is a meter and a sentence.** Close or full is written next to an icon, not shown by colour alone.
+- **One chart, one thing.** Questions, searches and uploads each get their own small chart on one colour; the table has every number.
+- **Secrets appear once.** A new key is shown with the command that uses it, then never again.
