@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 10: platform hardening
+
+- 10.7 Developers page: API keys (shown once) with the commands to connect an MCP client.
+- 10.6 Developers page: websites allowed to embed the chat, their snippet and a preview.
+- 10.5 Failed processing can be listed, retried and discarded from the usage page.
+- 10.3 CI fails on high severity vulnerabilities in shipped dependencies; lint toolchain updated.
+- 10.2 Usage page: quota meters, daily questions, searches and uploads.
+
 ## Phase 9: agents, teams and automations
 
 - 9.6 Import hub: every connector in the workspace with its status, a new-connector form (website or GitHub), sync now, disconnect and the last sync's log with failures first.
