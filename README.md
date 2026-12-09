@@ -2,7 +2,22 @@
 
 The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, ask questions and read the sources, look inside a retrieval, explore the knowledge graph, and keep an eye on agents, teams and background tasks.
 
-> **Status:** Phases 7 to 10 are built. Phase 10 adds a usage page and a developers page (API keys, MCP, the chat widget). Phase 9 adds the agent builder with a side-by-side test chat, agent templates with sample data, a visual team builder with run transcripts, automations, the memory page and the import hub. Phase 7 is the foundation (design system, app shell, typed API client, sign-in, workspace and project pages, tasks, calendar, loading/empty/error states). Phase 8 is the chat: streaming answers with clickable citations, the retrieval inspector, the agent timeline, answer quality chips, feedback into the evaluation queue, the knowledge graph and a better upload (live progress, parsed-text preview, chunk browser).
+[![CI](https://github.com/Aschio12/atlas-rag-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Aschio12/atlas-rag-studio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Aschio12/atlas-rag-studio)](https://github.com/Aschio12/atlas-rag-studio/releases)
+
+| | |
+|---|---|
+| ![A cited answer in the chat](docs/images/chat.png) | ![The retrieval inspector](docs/images/inspector.png) |
+| **Chat.** Streamed answers; every number is a source you can open at the exact passage. | **Inspector.** What each search stage found and how the reranker reordered it; run it again with other settings. |
+| ![A project's documents](docs/images/project.png) | ![The knowledge graph](docs/images/graph.png) |
+| **Projects.** Drop files in and watch each one being parsed, chunked and indexed. | **Knowledge graph.** Entities and relations found in the documents, and where each is mentioned. |
+
+<sub>Screenshots use the engine's stand-in models, so answers are copied from the best passage.</sub>
+
+Also in the app: an agent builder with a test chat, templates with sample data, a visual team
+builder, automations, workspace memory, a usage page, and API keys and a chat widget for
+developers. It is built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and TanStack Query,
+with an API client typed from the engine's OpenAPI description.
 
 ## Run it
 
