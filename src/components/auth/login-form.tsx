@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { DemoAccount } from "@/components/auth/demo-account";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -49,6 +50,13 @@ export function LoginForm() {
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="text-sm text-muted">Sign in to your workspaces.</p>
       </div>
+      <DemoAccount
+        onUse={(demoEmail, demoPassword) => {
+          setEmail(demoEmail);
+          setPassword(demoPassword);
+          setErrors({});
+        }}
+      />
       {errors.form ? (
         <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
           {errors.form}
