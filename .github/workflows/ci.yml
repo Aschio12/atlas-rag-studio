@@ -31,3 +31,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm audit --omit=dev --audit-level=high
+  image:
+    # The container builds, starts and takes the engine address at run time (Phase 11).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t atlas-studio:ci .
+      - run: docker run -d --name studio -p 3000:3000 -e ATLAS_API_URL=https://engine.test atlas-studio:ci
+      - run: curl --silent --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:3000/config.js | grep https://engine.test
+      - run: curl --silent --fail http://localhost:3000/login | grep /config.js
+      - if: failure()
+        run: docker logs studio
