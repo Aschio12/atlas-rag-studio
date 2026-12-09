@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import Script from "next/script";
 import { Providers } from "@/components/providers";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -26,6 +27,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        {/* runtime settings (engine address): must run before the app does */}
+        <Script src="/config.js" strategy="beforeInteractive" />
         <Providers>{children}</Providers>
       </body>
     </html>
