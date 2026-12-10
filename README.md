@@ -1,4 +1,4 @@
-# Atlas Studio
+# Atlas Studio 
 
 The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, pick a workspace, see your projects (collections of documents), drop files in, watch them being processed, ask questions and read the sources, look inside a retrieval, explore the knowledge graph, and keep an eye on agents, teams and background tasks.
 
