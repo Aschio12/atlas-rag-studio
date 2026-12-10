@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Phase 12: showcase
+
+- 12.1 README opens with screenshots of the chat, inspector, projects and knowledge graph.
+
 ## 0.11.0 - 2026-12-10
 
 The first release: the web app for Atlas (Phases 7 to 10), now shipped as a container.
