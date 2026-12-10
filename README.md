@@ -6,13 +6,24 @@ The web UI for [Atlas](https://github.com/Aschio12/atlas-rag-engine): sign in, p
 
 ## Run it
 
+The quickest way is the engine's `docker compose up`, which starts Studio too, with sample data
+([quickstart](https://github.com/Aschio12/atlas-rag-engine#quickstart)). The container image is
+`ghcr.io/aschio12/atlas-rag-studio`; it reads these when it starts:
+
+| Variable | Meaning |
+|---|---|
+| `ATLAS_API_URL` | the engine's address, as the browser reaches it |
+| `ATLAS_DEMO_EMAIL`, `ATLAS_DEMO_PASSWORD` | optional: a public demo account to offer on the sign-in page |
+
+To work on Studio itself:
+
 ```bash
 npm install
 cp .env.example .env.local        # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm run dev                       # http://localhost:3000
 ```
 
-The engine must be running and must allow this origin: in development it already allows `http://localhost:3000`; elsewhere set `CORS_ORIGINS` on the engine. There is no demo data: register on the sign-in screen, create a workspace, and add documents.
+The engine must be running and must allow this origin: in development it already allows `http://localhost:3000`; elsewhere set `CORS_ORIGINS` on the engine. Against an engine without sample data, register on the sign-in screen, create a workspace and add documents (or run `atlas demo seed` on the engine).
 
 | Command | What it does |
 |---|---|
