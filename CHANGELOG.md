@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 - 2026-12-10
+
+The first release: the web app for Atlas (Phases 7 to 10), now shipped as a container.
+
+### Phase 11: packaging
+
+- 11.1 The sign-in page offers a demo account when the server provides one.
+- 11.5 Container image that takes the engine address when it starts (`ATLAS_API_URL`), published to GHCR with a GitHub Release on each version tag.
+
 ## Phase 10: platform hardening
 
 - 10.7 Developers page: API keys (shown once) with the commands to connect an MCP client.
